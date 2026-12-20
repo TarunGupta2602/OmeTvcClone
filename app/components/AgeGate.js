@@ -18,6 +18,7 @@ export default function AgeGate({ onConfirm }) {
 
   return (
     <div
+      data-age-gate
       className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-slate-950/90 backdrop-blur-md p-0 sm:p-4"
       role="presentation"
     >

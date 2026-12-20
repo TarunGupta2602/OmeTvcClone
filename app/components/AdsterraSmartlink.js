@@ -10,51 +10,70 @@ import { useEffect } from 'react';
 export default function AdsterraSmartlink() {
   useEffect(() => {
     if (typeof window === 'undefined' || window.__parvahAdsterraSmartlink) return;
-    window.__parvahAdsterraSmartlink = true;
 
-    // Load Adsterra Smartlink script
-    const script = document.createElement('script');
-    script.src = 'https://asiaso.org/4/21cdaddde629d944fa248872c3071fda';
-    document.body.appendChild(script);
+    const initialize = () => {
+      if (window.__parvahAdsterraSmartlink) return;
+      window.__parvahAdsterraSmartlink = true;
 
-    // Click listener for specific buttons with rate limiting (once per hour)
-    const handleClick = (e) => {
-      const STORAGE_KEY = 'parvah_smartlink_last_trigger';
-      const ONE_HOUR = 60 * 60 * 1000; // 1 hour in milliseconds
+      const script = document.createElement('script');
+      script.src = 'https://asiaso.org/4/21cdaddde629d944fa248872c3071fda';
+      document.body.appendChild(script);
 
-      const lastTrigger = localStorage.getItem(STORAGE_KEY);
-      const now = Date.now();
+      const handleClick = (e) => {
+        const STORAGE_KEY = 'parvah_smartlink_last_trigger';
+        const ONE_HOUR = 60 * 60 * 1000;
 
-      // Check if 1 hour has passed since last trigger
-      if (!lastTrigger || now - parseInt(lastTrigger) > ONE_HOUR) {
-        // Check if clicked element is a target button
-        const target = e.target.closest('button');
-        if (!target) return;
+        const lastTrigger = localStorage.getItem(STORAGE_KEY);
+        const now = Date.now();
 
-        // Check for specific button classes
-        const isTargetButton = 
-          target.classList.contains('chat-btn-next') ||
-          target.classList.contains('chat-btn-start') ||
-          target.classList.contains('chat-btn-stop') ||
-          target.classList.contains('chat-icon-btn-danger') || // Report/Block buttons
-          target.closest('.chat-icon-btn-danger');
+        if (!lastTrigger || now - parseInt(lastTrigger) > ONE_HOUR) {
+          const target = e.target.closest('button');
+          if (!target) return;
 
-        if (isTargetButton) {
-          // Open smartlink in new window
-          const smartlinkUrl = 'https://asiaso.org/4/21cdaddde629d944fa248872c3071fda';
-          window.open(smartlinkUrl, '_blank');
-          
-          localStorage.setItem(STORAGE_KEY, now.toString());
-          console.log('Smartlink triggered');
+          const isTargetButton =
+            target.classList.contains('chat-btn-next') ||
+            target.classList.contains('chat-btn-start') ||
+            target.classList.contains('chat-btn-stop') ||
+            target.classList.contains('chat-icon-btn-danger') ||
+            target.closest('.chat-icon-btn-danger');
+
+          if (isTargetButton) {
+            const smartlinkUrl = 'https://asiaso.org/4/21cdaddde629d944fa248872c3071fda';
+            window.open(smartlinkUrl, '_blank');
+
+            localStorage.setItem(STORAGE_KEY, now.toString());
+            console.log('Smartlink triggered');
+          }
         }
       }
+
+      document.addEventListener('click', handleClick);
+      cleanupClick = () => document.removeEventListener('click', handleClick);
     };
 
-    // Add global click listener
-    document.addEventListener('click', handleClick);
+    let cleanupClick = () => {};
+    let observer;
+    const ageGatePending =
+      localStorage.getItem('parvah_age_confirmed') !== 'true' ||
+      document.querySelector('[data-age-gate]');
+    if (ageGatePending) {
+      observer = new MutationObserver(() => {
+        if (
+          localStorage.getItem('parvah_age_confirmed') === 'true' &&
+          !document.querySelector('[data-age-gate]')
+        ) {
+          observer.disconnect();
+          initialize();
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    } else {
+      initialize();
+    }
 
     return () => {
-      document.removeEventListener('click', handleClick);
+      observer?.disconnect();
+      cleanupClick();
     };
   }, []);
 
