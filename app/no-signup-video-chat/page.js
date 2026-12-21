@@ -2,9 +2,9 @@ import SeoLandingPage from '../components/SeoLandingPage';
 import { buildFaqSchema, buildJsonLdGraph, buildWebPageSchema, buildBreadcrumbSchema, stringifyJsonLd } from '../../lib/seo';
 import { SITE_URL, SITE_NAME } from '../../lib/constants';
 
-const title = 'Video Chat No Sign Up — Free 18+ Video Chat';
+const title = 'Video Chat, No Registration — Free in Your Browser | Parvah';
 const description =
-  'Video chat no sign up — free 18+ video chat in the browser. No email, no account, no app. Confirm your age, allow the camera, and match.';
+  'Video chat with no registration, no account and no app. Open your browser, confirm you are 18+, and start a free 1-on-1 chat in seconds.';
 
 export const metadata = {
   title: { absolute: title },
@@ -135,7 +135,7 @@ export default function NoSignupVideoChatPage() {
           },
           {
             title: 'Last reviewed',
-            paragraphs: ['28 November 2026'],
+            paragraphs: ['21 December 2026'],
           },
         ]}
         faqs={faqs}

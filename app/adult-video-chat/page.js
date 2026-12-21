@@ -2,9 +2,9 @@ import SeoLandingPage from '../components/SeoLandingPage';
 import { buildFaqSchema, buildJsonLdGraph, buildWebPageSchema, buildBreadcrumbSchema, stringifyJsonLd } from '../../lib/seo';
 import { SITE_URL, SITE_NAME } from '../../lib/constants';
 
-const title = 'Adult Video Chat 18+ — Free, No Signup | Parvah';
+const title = 'Adult Video Chat 18+ — Free, No Registration | Parvah';
 const description =
-  'Free 18+ video chat with random adults. No signup, no app: confirm your age, match 1-on-1, skip anytime. Consent-first rules and report tools built in.';
+  'Free 18+ video chat with random adults. No registration, no signup, no app. Confirm your age, match 1-on-1, skip anytime. Consent-first, with report tools.';
 
 export const metadata = {
   title: { absolute: title },
@@ -109,6 +109,12 @@ export default function AdultVideoChatPage() {
             ],
           },
           {
+            title: 'Adult video chat with no registration',
+            paragraphs: [
+              'Parvah does not ask you to register. There is no account, email or password to create, and nothing to download. Open the site in your browser, confirm that you are 18 or older, allow your camera and microphone, and the matcher pairs you with another adult who is online. Matching is random, so you cannot choose who you meet. You can leave any chat with Next, and report anyone who breaks the rules.',
+            ],
+          },
+          {
             title: 'What kind of conversations happen here',
             paragraphs: [
               'Matching is random, so every chat is different. Many people just want to talk, make friends, or pass a late night with someone new. Some conversations are flirty. Anything more intimate than that must be mutual: both adults have to be comfortable, and either person can leave at any time.',
@@ -153,7 +159,7 @@ export default function AdultVideoChatPage() {
           },
           {
             title: 'Last reviewed',
-            paragraphs: ['28 November 2026'],
+            paragraphs: ['21 December 2026'],
           },
         ]}
         faqs={faqs}

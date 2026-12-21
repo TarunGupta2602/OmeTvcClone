@@ -150,7 +150,7 @@ export default function OmegleAlternativePage() {
           {
             title: 'OmeTV alternative',
             paragraphs: [
-              'OmeTV is a popular random video chat platform that often requires an app download. Parvah offers a browser-based alternative that works without installing anything. Both platforms connect users randomly for 1-on-1 video conversations, but Parvah focuses on a no-signup experience in the browser.',
+              'OmeTV adult alternative: People who used OmeTV for adult chats usually want the same basics: instant matching, no account, and a quick way to skip. Parvah is a browser-based 18+ video chat with no registration and no app. You confirm you are 18 or older, allow your camera, and get matched with another adult. Use Next to skip and Report if someone breaks the rules. OmeTV and Parvah are separate services with different rules, so check each service\'s own terms, age checks and safety tools before you choose. Parvah does not guarantee who you will match with, because matching is random.',
             ],
           },
           {
@@ -161,7 +161,7 @@ export default function OmegleAlternativePage() {
           },
           {
             title: 'Last reviewed',
-            paragraphs: ['28 November 2026'],
+            paragraphs: ['21 December 2026'],
           },
         ]}
         faqs={faqs}
