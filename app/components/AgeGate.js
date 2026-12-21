@@ -60,7 +60,7 @@ export default function AgeGate({ onConfirm }) {
               localStorage.setItem(STORAGE_KEY, 'true');
               onConfirm();
             }}
-            className="chat-cta-primary w-full py-3.5 rounded-xl font-black text-sm text-white"
+            className="chat-cta-primary age-gate-continue w-full py-3.5 rounded-xl font-black text-sm text-white"
           >
             I am 18 or older — Continue
           </button>

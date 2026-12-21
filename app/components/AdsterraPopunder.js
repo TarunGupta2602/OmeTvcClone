@@ -4,39 +4,33 @@ import { useEffect } from 'react';
 
 /**
  * Adsterra Popunder for parvah.online
- * Triggers on first click, then once per hour per user
+ * Loads at most once every six hours per user
  */
 export default function AdsterraPopunder() {
   useEffect(() => {
     if (typeof window === 'undefined' || window.__parvahAdsterraPopunder) return;
 
+    const STORAGE_KEY = 'parvah_popunder_last_trigger';
+    const COOLDOWN = 6 * 60 * 60 * 1000;
     const initialize = () => {
       if (window.__parvahAdsterraPopunder) return;
-      window.__parvahAdsterraPopunder = true;
 
+      const lastTrigger = Number(localStorage.getItem(STORAGE_KEY));
+      const cooldownRemaining = COOLDOWN - (Date.now() - lastTrigger);
+      if (lastTrigger > 0 && cooldownRemaining > 0) {
+        retryTimeout = window.setTimeout(initialize, cooldownRemaining);
+        return;
+      }
+
+      window.__parvahAdsterraPopunder = true;
+      localStorage.setItem(STORAGE_KEY, Date.now().toString());
       const script = document.createElement('script');
       script.dataset.cfasync = 'false';
       script.src = 'https://ahuramazda.org/1/e170b998166b796e22c620b5d3392de4';
       document.body.appendChild(script);
-
-      const handleClick = () => {
-        const STORAGE_KEY = 'parvah_popunder_last_trigger';
-        const ONE_HOUR = 60 * 60 * 1000;
-
-        const lastTrigger = localStorage.getItem(STORAGE_KEY);
-        const now = Date.now();
-
-        if (!lastTrigger || now - parseInt(lastTrigger) > ONE_HOUR) {
-          localStorage.setItem(STORAGE_KEY, now.toString());
-          console.log('Popunder triggered');
-        }
-      };
-
-      document.addEventListener('click', handleClick);
-      cleanupClick = () => document.removeEventListener('click', handleClick);
     };
 
-    let cleanupClick = () => {};
+    let retryTimeout;
     let observer;
     const ageGatePending =
       localStorage.getItem('parvah_age_confirmed') !== 'true' ||
@@ -58,7 +52,7 @@ export default function AdsterraPopunder() {
 
     return () => {
       observer?.disconnect();
-      cleanupClick();
+      window.clearTimeout(retryTimeout);
     };
   }, []);
 
