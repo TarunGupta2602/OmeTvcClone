@@ -37,8 +37,15 @@ export default function AdsterraPopunder() {
       localStorage.getItem('parvah_age_confirmed') !== 'true' ||
       document.querySelector('[data-age-gate]');
 
-    const waitForInteraction = () => {
+    const waitForInteraction = (event) => {
       if (interacted) return;
+      if (
+        event.target instanceof Element &&
+        event.target.closest('.chat-lobby-cta, .chat-btn-next, .chat-btn-start')
+      ) {
+        return;
+      }
+
       interacted = true;
       document.removeEventListener('pointerdown', waitForInteraction);
       document.removeEventListener('keydown', waitForInteraction);
@@ -52,14 +59,14 @@ export default function AdsterraPopunder() {
           !document.querySelector('[data-age-gate]')
         ) {
           observer.disconnect();
-          document.addEventListener('pointerdown', waitForInteraction, { once: true });
-          document.addEventListener('keydown', waitForInteraction, { once: true });
+          document.addEventListener('pointerdown', waitForInteraction);
+          document.addEventListener('keydown', waitForInteraction);
         }
       });
       observer.observe(document.body, { childList: true, subtree: true });
     } else {
-      document.addEventListener('pointerdown', waitForInteraction, { once: true });
-      document.addEventListener('keydown', waitForInteraction, { once: true });
+      document.addEventListener('pointerdown', waitForInteraction);
+      document.addEventListener('keydown', waitForInteraction);
     }
 
     return () => {
