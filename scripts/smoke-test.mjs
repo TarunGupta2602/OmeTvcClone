@@ -103,8 +103,10 @@ check('Ads stay age-gated and rate-limited', () => {
   const appShell = readFileSync(join(root, 'app/components/AppShell.js'), 'utf8');
   assert.match(appShell, /AdsterraPopunder/);
   assert.match(appShell, /AdsterraSmartlink/);
-  assert.doesNotMatch(appShell, /AdsterraSocialBar|AdsterraNativeBanner/);
+  assert.match(appShell, /AdsterraSocialBar/);
+  assert.match(appShell, /!isHome && <AdsterraSocialBar/);
   assert.equal(existsSync(join(root, 'app/components/AdsterraSmartlink.js')), true);
+  assert.equal(existsSync(join(root, 'app/components/AdsterraBanner300x250.js')), true);
 
   const smartlink = readFileSync(join(root, 'app/components/AdsterraSmartlink.js'), 'utf8');
   assert.match(smartlink, /parvah_age_confirmed/);
@@ -114,6 +116,10 @@ check('Ads stay age-gated and rate-limited', () => {
   assert.match(popunder, /pointerdown/);
   assert.match(popunder, /parvah_age_confirmed/);
   assert.match(popunder, /chat-lobby-cta, \.chat-btn-next, \.chat-btn-start/);
+
+  const homeSeo = readFileSync(join(root, 'app/components/HomeSEO.js'), 'utf8');
+  assert.match(homeSeo, /AdsterraNativeBanner/);
+  assert.match(homeSeo, /AdsterraBanner300x250/);
 });
 
 check('server validates room membership for messages', () => {

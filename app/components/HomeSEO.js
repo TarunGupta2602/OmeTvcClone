@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import DirectAnswer from './DirectAnswer';
+import AdsterraNativeBanner from './AdsterraNativeBanner';
+import AdsterraBanner300x250 from './AdsterraBanner300x250';
 import { HOME_FAQS, HOW_TO_START_LINES } from '../../lib/geo';
 
 export default function HomeSEO() {
@@ -7,6 +9,10 @@ export default function HomeSEO() {
     <section className="border-t border-teal-900/10 bg-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto space-y-14">
         <DirectAnswer />
+
+        <div className="mx-auto w-full max-w-xl">
+          <AdsterraNativeBanner />
+        </div>
 
         <div className="space-y-4 text-center sm:text-left">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal-800/80">
@@ -195,6 +201,8 @@ export default function HomeSEO() {
             </Link>
           </div>
         </div>
+
+        <AdsterraBanner300x250 />
       </div>
     </section>
   );
