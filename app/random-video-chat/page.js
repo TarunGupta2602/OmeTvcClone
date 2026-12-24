@@ -94,7 +94,7 @@ export default function RandomVideoChatPage() {
           },
           {
             title: 'Works worldwide',
-            desc: 'Popular with users across India, the US, and other regions who want browser-based stranger chat.',
+            desc: 'Browser-based matching is available across regions; the people you meet depend on who is online.',
           },
           {
             title: 'Adults 18+ only',
@@ -121,14 +121,14 @@ export default function RandomVideoChatPage() {
             title: 'Talk to strangers online',
             paragraphs: [
               'Talking to strangers online through random video chat offers a unique way to meet people you would never encounter in your daily life. The randomness means every conversation is unpredictable — you might connect with someone across the world or someone in your own city. This serendipity is what keeps people coming back. Whether you are looking for casual conversation, language practice, or just a way to pass time, random matching removes the pressure of curated social profiles.',
-              'The key to successful stranger conversations is approaching each match with an open mind. Most people skip within the first few seconds, so a simple friendly greeting can make the difference between an immediate disconnect and a meaningful exchange. Remember that the other person is also deciding whether to stay — mutual respect and genuine interest go a long way.',
+              'The key to a good conversation is approaching each match with an open mind. A simple, friendly greeting can make it easier to begin; remember that the other person is also deciding whether to stay. Mutual respect and genuine interest go a long way.',
             ],
           },
           {
             title: 'Live webcam chat features',
             paragraphs: [
               'Live webcam chat provides real-time face-to-face interaction that text-based communication cannot match. Seeing the other person adds layers of communication — facial expressions, tone of voice, and body language all contribute to understanding. This makes conversations feel more natural and helps build rapport faster than typing alone. The video connection also adds authenticity — you know you are talking to a real person in the moment.',
-              'The technology behind live webcam chat uses WebRTC to establish direct peer-to-peer connections when possible. This means video travels directly between browsers rather than through a central server, which can reduce latency and improve privacy. When network conditions prevent direct connections, the system falls back to relay servers to maintain the connection. Either way, the experience remains seamless for users.',
+              'The technology behind live webcam chat uses WebRTC to establish direct peer-to-peer connections when possible. Parvah uses public STUN servers and does not provide a TURN relay, so some restrictive networks may prevent a video connection. A different network may help.',
             ],
           },
           {
@@ -141,7 +141,7 @@ export default function RandomVideoChatPage() {
           {
             title: 'Conversation tips for random video chat',
             paragraphs: [
-              'Most people skip within the first 10 seconds. A simple greeting makes a huge difference. Try asking where they are from, commenting on their background, or asking what brought them to random video chat today.',
+              'A simple greeting gives a conversation an easy start. Try asking what brought them to random video chat today or commenting on a shared interest, without pressuring anyone to continue.',
               'Keep it light at first. Heavy topics or demands for personal information usually lead to an immediate skip. Mutual interest builds naturally — do not force it.',
             ],
             bullets: [

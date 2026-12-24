@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SITE_URL, SITE_NAME } from '../../../../lib/constants';
-import { blogPostsList } from '../../../../data/blogPosts';
+import { blogPostsIndexableList } from '../../../../data/blogPosts';
 import { BLOG_CATEGORIES, getCategoryBySlug, filterPostsByCategory } from '../../../../lib/blogCategories';
 import { BlogCard } from '../../../components/BlogCard';
 import { buildCollectionPageSchema, stringifyJsonLd } from '../../../../lib/seo';
@@ -46,7 +46,7 @@ export default async function BlogCategoryPage({ params }) {
   const category = getCategoryBySlug(categorySlug);
   if (!category) notFound();
 
-  const posts = filterPostsByCategory(blogPostsList, categorySlug);
+  const posts = filterPostsByCategory(blogPostsIndexableList, categorySlug);
   const pageUrl = `${SITE_URL}/blog/category/${category.slug}`;
   const jsonLd = buildCollectionPageSchema({
     title: `${category.label} — Parvah Blog`,

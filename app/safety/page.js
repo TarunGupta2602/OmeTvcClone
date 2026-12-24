@@ -117,7 +117,7 @@ export default function SafetyPage() {
     'Check your background before turning on your camera (ensure private mail, family photos, or location details are out of view).',
     'Stay in control: Use the "Next" button immediately if a chat makes you feel uncomfortable or unsafe.',
     'Use built-in camera/mic toggles when taking a quick break or adjusting your environment.',
-    'Report inappropriate conduct instantly using the report button during or immediately after the chat.',
+    'Use the in-chat Report control to block and skip a peer. Email safety@parvah.online about serious safety concerns.',
     'Never click suspicious links sent in text chat by strangers.',
   ];
 
@@ -226,12 +226,12 @@ export default function SafetyPage() {
           </div>
         </div>
 
-        {/* Reporting Workflow */}
+        {/* Reporting options */}
         <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-indigo-50 via-white to-purple-50 border border-indigo-200/60 space-y-4 sm:space-y-6 shadow-xl shadow-indigo-200/50 ring-1 ring-indigo-200/50">
           <div className="space-y-1 sm:space-y-2">
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900">How Reporting & Enforcement Works</h2>
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900">How to report a safety concern</h2>
             <p className="text-[10px] sm:text-xs text-slate-600 leading-relaxed">
-              When you submit a report during a chat session, we log session metadata (room ID, timestamp, reason) for manual review by our safety team. Serious violations may result in bans.
+              The in-chat Report control blocks and skips the peer for your session; it does not send report details to Parvah. For serious safety concerns, email safety@parvah.online with relevant details.
             </p>
           </div>
 

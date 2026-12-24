@@ -34,7 +34,7 @@ const coreBlogPostsMap = {
     content: `
       <h2>Introduction</h2>
       <p>Random video chat opens a window to the world. In seconds you can talk with someone in Tokyo, São Paulo, or Berlin without leaving your room. That spontaneity is part of the appeal, but it also means you are sharing a live video feed with strangers. Staying safe is not about being paranoid; it is about making smart choices so you can enjoy platforms like Parvah with confidence.</p>
-      <p>Parvah is built with safety in mind: an age gate confirms users are 18 or older, a one-click report button lets you flag inappropriate behavior, and WebRTC peer-to-peer technology means your video is not stored on company servers. Even with strong platform safeguards, your personal habits matter most. This guide walks through practical steps you can take before, during, and after every chat session.</p>
+      <p>Parvah asks users to confirm they are 18 or older before chat; this is not independent age verification. The in-chat Report control blocks and skips a peer for your session, while report details are not stored on our servers. WebRTC peer-to-peer video is not archived on company servers. Even with these safeguards, your personal habits matter most. This guide walks through practical steps you can take before, during, and after every chat session.</p>
       <h2>Protect Your Personal Information</h2>
       <p>The golden rule of random video chat is simple: treat every conversation as public until trust is earned over time, and even then stay cautious. Never share information that could be used to locate, contact, or impersonate you.</p>
       <h3>What to keep private</h3>
@@ -59,9 +59,9 @@ const coreBlogPostsMap = {
       <h2>Use Parvah's Built-In Safety Tools</h2>
       <p>Parvah requires no registration, which reduces the data footprint associated with your sessions, but safety features remain front and center.</p>
       <h3>Age gate</h3>
-      <p>Before entering chat, Parvah's age gate confirms you are 18 or older. Random video platforms are not appropriate for minors. Never bypass age verification or encourage others to do so.</p>
+      <p>Before entering chat, Parvah asks you to confirm you are 18 or older. This is an age confirmation, not independent age verification. Random video platforms are not appropriate for minors.</p>
       <h3>Report button</h3>
-      <p>If a user is harassing you, showing explicit content, or attempting fraud, use the report button immediately. Reports help moderators identify repeat offenders and improve matching quality for everyone.</p>
+      <p>If a user is harassing you, showing explicit content, or attempting fraud, use the in-chat Report control to block and skip that peer for your session. Report details are not stored on our servers; email safety@parvah.online about serious safety concerns.</p>
       <h3>Camera and microphone controls</h3>
       <p>You control when you are visible and audible. Keep your camera off until you feel comfortable. Parvah's WebRTC connection works the same whether you toggle video on immediately or after a brief pause.</p>
       <h2>Recognize Common Scams and Manipulation</h2>
@@ -85,7 +85,7 @@ const coreBlogPostsMap = {
       <p>Even though Parvah requires no registration, your device still holds browser history, cached permissions, and possibly saved form data from other sites. Use a dedicated browser profile for random video chat if you want stronger separation from work or banking sessions. Keep your operating system patched, run reputable antivirus on Windows, and avoid installing unknown browser extensions promoted by strangers during chats.</p>
       <p>On shared family computers, create separate user accounts so camera permissions and browsing data do not leak between household members. Log out of personal email and social tabs before opening Parvah to prevent accidental screen shares that reveal private messages or notification banners.</p>
       <h2>Legal and Regional Considerations</h2>
-      <p>Laws about recording, consent, and online harassment vary by country. Assume that anything you show on camera could be captured regardless of Parvah's WebRTC P2P architecture. Do not engage in activities illegal in your jurisdiction, and report users who solicit unlawful behavior through the report button so moderators can act quickly.</p>    `,
+      <p>Laws about recording, consent, and online harassment vary by country. Assume that anything you show on camera could be captured regardless of Parvah's WebRTC P2P architecture. Do not engage in activities illegal in your jurisdiction. Use the in-chat Report control to block and skip a peer, and email safety@parvah.online about serious safety concerns.</p>    `,
   },
 
   'omegle-alternatives-why-parvah-is-better': {
@@ -115,11 +115,11 @@ const coreBlogPostsMap = {
       </ul>
       <h2>Safety Features That Scale</h2>
       <h3>Age gate</h3>
-      <p>Parvah enforces an 18+ age gate before chat access. Random video platforms are not appropriate for minors, and Parvah treats age verification as a non-negotiable entry requirement.</p>
+      <p>Before chat access, Parvah asks users to confirm they are 18 or older. This self-confirmation is not independent age verification, and minors are not permitted to use the service.</p>
       <h3>Report button</h3>
-      <p>When users encounter harassment, nudity violations, or scams, the report button provides immediate escalation. Community reporting feeds moderation workflows that remove bad actors and improve future matches.</p>
+      <p>The in-chat Report control blocks and skips the peer for that session. It does not submit report details to a moderation queue; serious safety concerns can be emailed to safety@parvah.online.</p>
       <h3>Community guidelines</h3>
-      <p>Clear rules set expectations: be respectful, do not share illegal content, do not attempt to exploit other users. Parvah combines automated systems with human review where appropriate.</p>
+      <p>Clear rules set expectations: be respectful, do not share illegal content, and do not exploit other users. Users can leave any chat with Next and use Report to block and skip a peer.</p>
       <h2>Privacy-First Design</h2>
       <ul>
         <li>No mandatory profile creation or email harvesting</li>
@@ -143,11 +143,11 @@ const coreBlogPostsMap = {
       <h2>Mobile and Desktop Flexibility</h2>
       <p>Parvah runs in the mobile browser as well as desktop, giving you Omegle-like spontaneity without forcing an app store download. That matters when storage is limited or when corporate policies block unapproved applications. Bookmark parvah.online and you can launch a session in seconds from any modern device with a front-facing camera.</p>
       <h2>Community Quality Over Raw Volume</h2>
-      <p>Some alternatives optimize for maximum concurrent users at the expense of moderation bandwidth. Parvah balances growth with enforceable standards: the age gate filters minors, the report button surfaces bad actors, and WebRTC keeps sessions technically smooth so good users stay longer. Quality matching loops create a flywheel where responsible users attract more responsible users.</p>
+      <p>Safety claims are worth checking closely. Parvah asks users to confirm they are 18 or older, and its in-chat Report control blocks and skips a peer for the current session; it does not independently verify age or submit report details to a moderation queue.</p>
       <h2>Getting Started Today</h2>
       <p>Visit parvah.online, confirm you are 18 or older, allow camera and microphone access when prompted, and click to match. No email verification, no profile photo upload, no credit card. If a conversation feels wrong, Next and report are always available. That simplicity is the point.</p>
       <h2>Transparency and Trust</h2>
-      <p>Random chat platforms live or die on trust. Parvah publishes clear privacy and safety policies, explains how WebRTC P2P limits video retention, and provides visible reporting tools rather than hiding moderation behind opaque contact forms. When you know how a platform handles abuse and data, you chat with more confidence and less background anxiety about unknown surveillance.</p>
+      <p>Random chat platforms live or die on trust. Parvah publishes privacy and safety policies, explains how WebRTC P2P limits video retention, and makes its in-chat block-and-skip control visible. Serious safety concerns can be sent to safety@parvah.online. Knowing what a control does—and what it does not do—helps set realistic expectations.</p>
       <h2>Final Thoughts on Parvah</h2>
       <p>Parvah combines no registration, WebRTC peer-to-peer video, an 18+ age gate, and a visible report button so you can chat with strangers while keeping control of your privacy and safety. Whether you are comparing platforms, troubleshooting technology, or learning best practices, these principles stay constant: protect personal information, use built-in safety tools, and skip or report when something feels wrong. Open parvah.online in a modern browser, pass the age gate, and experience random video chat built for 2026.</p>    `,
   },
@@ -305,7 +305,7 @@ const coreBlogPostsMap = {
       <p>Politics, religion, and explicit content can derail otherwise pleasant chats. Unless both parties signal openness, steer toward neutral ground: hobbies, travel, food, music, movies, and cultural differences. Parvah's age gate ensures an adult audience, but adulthood does not imply unlimited topic consent.</p>
       <h2>Using Parvah's Controls Politely</h2>
       <p>The Next button is a legitimate tool, not an insult. Use it when conversations end naturally, when interests clearly diverge, or when you feel unsafe. A brief "Nice meeting you, goodbye" before clicking Next is courteous when timing allows.</p>
-      <p>If someone violates guidelines, skip the debate and use the report button. Parvah moderators depend on reports to keep the platform usable for everyone.</p>
+      <p>If someone violates guidelines, skip the debate and use the in-chat Report control to block and skip that peer for your session. Report details are not stored; email safety@parvah.online about serious safety concerns.</p>
       <h2>Cultural Awareness</h2>
       <p>Parvah connects users globally. Gestures, humor, and personal space norms vary widely. What feels friendly in one culture may feel intrusive in another. When unsure, ask politely or observe how your partner communicates.</p>
       <h2>Ending Conversations Gracefully</h2>
@@ -357,10 +357,10 @@ const coreBlogPostsMap = {
       <p>Parvah standardizes on WebRTC peer-to-peer delivery. Video streams connect browser-to-browser with encryption, avoiding centralized video storage. OmeTV's underlying architecture varies; mobile apps may use different stacks than web clients.</p>
       <p>WebRTC P2P on Parvah typically yields lower latency in modern browsers and aligns with a no-server-archive privacy model.</p>
       <h2>Safety and Moderation</h2>
-      <h3>Age verification</h3>
-      <p>Parvah implements an age gate at entry, confirming users are 18+. Omegle had age disclaimers but enforcement was widely criticized. OmeTV policies include age restrictions; effectiveness depends on implementation and user honesty.</p>
+      <h3>Age confirmation</h3>
+      <p>Parvah asks users to confirm they are 18 or older before entering chat; this is not independent age verification. Omegle had age disclaimers, while OmeTV policies include age restrictions; effectiveness depends on implementation and user honesty.</p>
       <h3>Reporting tools</h3>
-      <p>Parvah provides a report button for flagging inappropriate users during or after chats. Robust reporting helps moderators remove repeat offenders. When comparing platforms, check how quickly reports are processed and whether actions feed back into matching.</p>
+      <p>Parvah's in-chat Report control blocks and skips a peer for the current session; report details are not stored on Parvah's servers. For serious safety concerns, users can email safety@parvah.online.</p>
       <h2>Privacy Comparison</h2>
       <ul>
         <li><strong>Parvah:</strong> No registration, WebRTC P2P, minimal persistent identity</li>
@@ -374,7 +374,7 @@ const coreBlogPostsMap = {
       <p>Choose OmeTV if mobile app workflow is non-negotiable and you accept its sign-up and permission model. Choose Parvah if you want no registration, WebRTC P2P privacy, an age gate, and in-browser access without installing software.</p>
       <p>Omegle seekers in 2026 should look forward, not backward. Parvah captures the spirit of instant random chat while addressing weaknesses that aged platforms could not fix.</p>
       <h2>Conclusion</h2>
-      <p>OmeTV, legacy Omegle, and Parvah represent different eras of random video chat. Parvah combines no-registration access, WebRTC technology, age verification, and community reporting in a single modern package—strong reasons to make it your default choice.</p>
+      <p>OmeTV, legacy Omegle, and Parvah represent different eras of random video chat. Parvah combines no-registration access, WebRTC technology, an 18+ age confirmation, and in-chat block-and-skip controls in a single modern package.</p>
 
       <h2>Monetization and Ads</h2>
       <p>Free random chat must fund infrastructure somehow. Compare how each platform monetizes: intrusive video ads mid-match, premium gender filters, or cleaner models focused on core experience. Parvah prioritizes usable free chat with safety tooling rather than paywalls before your first conversation.</p>
@@ -510,7 +510,7 @@ const coreBlogPostsMap = {
       <p>Use report when guidelines were violated and others may be harmed if the user continues. Reporting helps the whole community, not just your session.</p>
       <h2>Protect Yourself While Reporting</h2>
       <p>Do not engage with harassers to "gather evidence" on camera beyond what you already saw. Extended confrontation increases risk. Report, skip, and optionally note details from memory.</p>
-      <p>Never share personal contact information to "follow up" on a report outside official Parvah channels. Legitimate moderation never asks for passwords or payment.</p>
+      <p>For serious safety concerns, contact safety@parvah.online. Never share passwords or payment details with a stranger who claims they can resolve a report.</p>
       <h2>False Reports and Abuse of Reporting</h2>
       <p>Submitting false reports to target innocent users violates guidelines itself. Report honestly and proportionately, and reserve the report button for real safety issues rather than awkward conversations.</p>
       <h2>Special Cases</h2>
@@ -698,10 +698,10 @@ const coreBlogPostsMap = {
       </ul>
       <p>Technical privacy reduces platform risk; personal behavior reduces peer risk.</p>
       <h2>Metadata and Abuse Prevention</h2>
-      <p>Even privacy-first services log some metadata to operate matching, prevent abuse, and investigate reports. Parvah may retain connection timestamps, report records, and technical diagnostics while avoiding unnecessary personal identifiers.</p>
-      <p>Using the report button generates moderation records separate from video content—evidence that safety tooling can exist without storing full session recordings.</p>
+      <p>Parvah processes the connection information needed to operate matching. See the Privacy Policy for details about data handling; report details are not stored on our servers.</p>
+      <p>The in-chat Report control blocks and skips the peer for that session. For serious safety concerns, contact safety@parvah.online.</p>
       <h2>Age Gate and Community Composition</h2>
-      <p>Parvah's age gate restricts access to adults 18+. Privacy for minors differs legally and ethically; keeping minors off adult random chat protects both populations. Never circumvent age verification.</p>
+      <p>Parvah asks users to confirm they are 18 or older before entering chat; this is not independent age verification. Privacy for minors differs legally and ethically, and minors are not permitted to use adult random chat.</p>
       <h2>Browser Permissions and Local Data</h2>
       <p>Your browser stores site permissions—camera, microphone—for parvah.online until you clear them. Review permissions periodically in browser settings. Shared or public computers deserve extra caution: log out of all sessions is less relevant without accounts, but clear permissions after use.</p>
       <h2>Network Privacy Considerations</h2>
@@ -717,7 +717,7 @@ const coreBlogPostsMap = {
         <li>Decline requests to move conversation to unmoderated platforms</li>
       </ul>
       <h2>Reporting Without Sacrificing Reporter Privacy</h2>
-      <p>Parvah's report button lets you flag bad actors without creating an account. Reports focus on incident details moderators need—not exhaustive reporter profiling.</p>
+      <p>Parvah's in-chat Report control blocks and skips a peer for the current session; it does not send incident details to a moderation queue. Serious safety concerns can be emailed to safety@parvah.online.</p>
       <h2>Comparing Parvah to Data-Hungry Alternatives</h2>
       <p>Platforms requiring social login or app installs often bundle advertising identifiers, contact scraping, and persistent graphs of who talked to whom. Parvah's model—anonymous browser sessions plus WebRTC P2P—targets users who want spontaneity without building another permanent online profile.</p>
       <h2>Conclusion</h2>
@@ -899,7 +899,7 @@ const coreBlogPostsMap = {
         <li><strong>Behavioral flags:</strong> AI identifies patterns like rapid skipping or repeated reports that may indicate abuse.</li>
       </ul>
       <h3>Limitations and false positives</h3>
-      <p>AI moderation is not perfect. False positives happen — innocent gestures or context-dependent phrases get flagged. The best systems combine AI detection with human appeal processes. Parvah uses a simpler but effective approach: user-driven reports combined with clear community guidelines. When you report someone, that data helps improve matching quality for everyone.</p>
+      <p>AI moderation is not perfect. False positives happen — innocent gestures or context-dependent phrases get flagged. Some services combine automated detection with human review, but Parvah's in-chat Report control currently blocks and skips a peer for your session rather than submitting report details to a moderation queue.</p>
 
       <h2>2026 Trends: What's Actually Working</h2>
       <p>Based on current platform developments and user behavior, here are the AI trends in random video chat that are gaining traction in 2026.</p>
@@ -928,7 +928,7 @@ const coreBlogPostsMap = {
       <p>No. Parvah uses pure random matching to preserve serendipity. You meet whoever is online at the same time, which leads to unexpected and genuine connections.</p>
 
       <h3>Is AI moderation safe?</h3>
-      <p>AI moderation is generally safe but not perfect. False positives can occur. Parvah uses user-driven reports combined with clear guidelines, which puts control in your hands.</p>
+      <p>AI moderation is generally safe but not perfect. False positives can occur. Parvah's in-chat Report control blocks and skips a peer for your session; report details are not stored. Email safety@parvah.online about serious safety concerns.</p>
 
       <h3>Will AI replace human moderators?</h3>
       <p>AI will handle the bulk of content moderation at scale, but human appeal processes remain essential for edge cases and context that AI misses.</p>
@@ -984,7 +984,7 @@ const coreBlogPostsMap = {
             <td>WebRTC P2P</td>
           </tr>
           <tr>
-            <td>Age Verification</td>
+            <td>Age Requirement</td>
             <td>Inconsistent</td>
             <td>18+ gate</td>
           </tr>
@@ -1007,10 +1007,10 @@ const coreBlogPostsMap = {
       <p>Parvah uses WebRTC to connect you directly with other users. Video streams travel between browsers, not through central recording servers. This architecture minimizes data storage. Uhmegle clones vary in their approach — some route everything through servers, which means your video could be archived.</p>
 
       <h3>Clear 18+ Age Gate</h3>
-      <p>Random video chat is for adults. Parvah enforces an age gate before you can enter chat. Many Uhmegle alternatives have weak or no age verification, which attracts minors and creates safety issues.</p>
+      <p>Random video chat is for adults. Parvah asks users to confirm they are 18 or older before entering chat; this is not independent age verification. Review any service's age and safety policies before using it.</p>
 
       <h3>One-Click Report Button</h3>
-      <p>If someone is harassing you or violating rules, Parvah's report button lets you flag them immediately. Reports feed moderation systems that remove bad actors. Uhmegle clones often lack robust reporting tools.</p>
+      <p>If someone is harassing you or violating rules, the in-chat Report control blocks and skips that peer for your session. Report details are not stored on Parvah's servers; email safety@parvah.online about serious concerns.</p>
 
       <h2>How to Use Parvah as Your Uhmegle Alternative</h2>
       <ol>
@@ -1414,7 +1414,7 @@ const coreBlogPostsMap = {
       </table>
 
       <h2>Why Parvah Is Better</h2>
-      <p>Parvah requires no signup, no app, uses WebRTC for privacy, and has a strict 18+ age gate. Chatrandom often pushes account creation and has weaker age verification.</p>
+      <p>Parvah requires no signup or app and uses WebRTC for video. Before matching, users are asked to confirm they are 18 or older; this is not independent age verification.</p>
 
       <h2>Conclusion</h2>
       <p><a href="/">Try Parvah</a> as your Chatrandom alternative for free random video chat.</p>
@@ -1880,6 +1880,10 @@ export const blogPostsList = [
     featured: true,
   },
 ];
+
+export const blogPostsIndexableList = blogPostsList.filter(
+  (post) => !BLOG_NOINDEX_SLUGS.has(post.slug),
+);
 
 // Per-post cover images are generated at /blog/[slug]/opengraph-image
 const CONTENT_REFRESH_DATE = '2026-11-25';

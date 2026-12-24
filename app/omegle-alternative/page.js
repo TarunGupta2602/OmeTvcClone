@@ -120,7 +120,7 @@ export default function OmegleAlternativePage() {
           {
             title: 'What to say in your first Omegle-style chat',
             paragraphs: [
-              'Most people skip within the first 10 seconds. A simple, friendly greeting makes a huge difference. Here are some openers that work:',
+              'A relaxed, friendly greeting can make it easier to start a conversation. Here are a few low-pressure openers:',
             ],
             bullets: [
               '"Hey — where are you chatting from, roughly?"',

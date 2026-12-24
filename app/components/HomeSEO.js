@@ -20,10 +20,7 @@ export default function HomeSEO() {
               Random video chat
             </Link>
             <Link href="/omegle-alternative" className="hover:underline">
-              Omegle alternative
-            </Link>
-            <Link href="/ometv-alternative" className="hover:underline">
-              OmeTV alternative
+              Omegle &amp; OmeTV alternatives
             </Link>
           </nav>
           <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
@@ -34,10 +31,7 @@ export default function HomeSEO() {
               Random video chat
             </Link>
             <Link href="/omegle-alternative" className="hover:underline">
-              Omegle alternative
-            </Link>
-            <Link href="/ometv-alternative" className="hover:underline">
-              OmeTV alternative
+              Omegle &amp; OmeTV alternatives
             </Link>
             <Link href="/adult-video-chat" className="hover:underline">
               Adult video chat
@@ -98,14 +92,14 @@ export default function HomeSEO() {
           <article className="space-y-3">
             <h2 className="text-2xl font-bold text-slate-900">What to say in your first video chat</h2>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Most people skip within the first 10 seconds. A simple, friendly greeting makes a huge difference. Here are some openers that work:
+              A relaxed, friendly greeting can make it easier to start a conversation. Here are a few low-pressure openers:
             </p>
             <ul className="space-y-2 text-sm text-slate-600">
               <li>“Hey — where are you chatting from, roughly?”</li>
               <li>“You caught me mid-evening. Good time or should I let you skip?”</li>
               <li>“Quick check — is my audio coming through okay?”</li>
               <li>“What brings you to random video chat today?”</li>
-              <li>“I'm new here — how does this usually go for you?”</li>
+              <li>“I&apos;m new here — how does this usually go for you?”</li>
             </ul>
             <p className="text-sm text-slate-600 leading-relaxed">
               Skip the demand for socials, photos, or money. People who want a conversation will stay for a normal hello. For more conversation tips, check out our guide on{' '}

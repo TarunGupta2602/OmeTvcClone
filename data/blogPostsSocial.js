@@ -13,7 +13,7 @@ export const socialBlogPostsMap = {
     featured: true,
     content: `
       <h2>Introduction</h2>
-      <p>Talk to strangers is still one of the most searched ways to kill a quiet evening or meet someone outside your usual circle. Text apps make that slow. A live video chat shows tone, pauses, and whether the other person actually wants to talk — in the first few seconds.</p>
+      <p>Some people use live video chat to pass a quiet evening or meet someone outside their usual circle. Compared with text, video also conveys tone, pauses, and reactions as they happen.</p>
       <p>Parvah is a free browser queue for that. You confirm you are 18+, allow the camera, tap Start, and get one stranger at a time. No profile, no app, and no credits to begin.</p>
       <h2>What “talk to strangers” actually is here</h2>
       <p>You are not browsing a catalog of people. You join a live line. If someone else is also waiting, you are paired 1-on-1. If you are first, you stay on the screen until the next person taps Start. That is the whole product: two adults, webcams, and a Next button.</p>

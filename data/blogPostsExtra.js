@@ -128,7 +128,7 @@ export const extraBlogPostsMap = {
       <h2>Step 1 — Open Parvah</h2>
       <p>Go to parvah.online on HTTPS. Bookmark the homepage if you chat often. Avoid unofficial mirrors or lookalike domains that ask for passwords or crypto payments.</p>
       <h2>Step 2 — Pass the Age Gate</h2>
-      <p>Parvah shows an age gate before matching. Confirm you are 18+. Random video platforms are not for minors. Do not bypass age verification or help others evade it.</p>
+      <p>Parvah asks you to confirm you are 18 or older before matching; this is not independent age verification. Random video platforms are not for minors.</p>
       <h2>Step 3 — Allow Camera and Microphone</h2>
       <p>When the browser permission prompt appears, choose Allow. If you previously blocked access, open site settings for parvah.online and reset camera/microphone to Ask or Allow. Stuck permissions are the most common reason people think the webcam not working.</p>
       <p>You can keep video off briefly after joining if you want a moment to check your background. Review lighting and what is visible behind you before going fully live.</p>
@@ -232,7 +232,7 @@ export const extraBlogPostsMap = {
       </ul>
       <p>True anonymity requires operational discipline: neutral backgrounds, careful speech, and never linking chats to your public social accounts.</p>
       <h2>Parvah’s Privacy Posture</h2>
-      <p>Parvah aims for practical privacy: no account wall, WebRTC media when possible, and safety tools instead of surveillance theater. Moderators may receive report context when you flag abuse — that is a safety tradeoff, not a public feed of your conversations.</p>
+      <p>Parvah aims for practical privacy: no account wall, WebRTC media when possible, and in-chat controls to block and skip a peer. Report details are not stored on our servers; serious safety concerns can be emailed to safety@parvah.online.</p>
       <h2>Tips to Stay More Private</h2>
       <ul>
         <li>Use a dedicated browser profile for stranger chat</li>

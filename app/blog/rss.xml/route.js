@@ -1,8 +1,8 @@
 import { SITE_URL, SITE_NAME } from '../../../lib/constants';
-import { blogPostsList, blogPostsMap } from '../../../data/blogPosts';
+import { blogPostsIndexableList, blogPostsMap } from '../../../data/blogPosts';
 
 export async function GET() {
-  const items = blogPostsList
+  const items = blogPostsIndexableList
     .map((post) => {
       const full = blogPostsMap[post.slug];
       const imageUrl = `${SITE_URL}/blog/covers/${post.slug}.svg`;

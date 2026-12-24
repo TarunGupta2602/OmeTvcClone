@@ -472,7 +472,7 @@ export const blogFaqsMap = {
     },
     {
       q: 'Which random video chat site is safest?',
-      a: 'Look for platforms with age verification, report tools, clear community guidelines, and peer-to-peer video that is not stored on servers. Parvah checks these boxes without requiring personal registration.',
+      a: 'Look for platforms with clear age rules, useful safety controls, community guidelines, and transparent video-data practices. Parvah asks users to confirm they are 18 or older; this is not independent age verification. No personal registration is required.',
     },
   ],
 

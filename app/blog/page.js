@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { SITE_URL, SITE_NAME } from '../../lib/constants';
 import { stringifyJsonLd } from '../../lib/seo';
-import { blogPostsList } from '../../data/blogPosts';
+import { blogPostsIndexableList } from '../../data/blogPosts';
 import { BLOG_CATEGORIES } from '../../lib/blogCategories';
 import { BlogCard } from '../components/BlogCard';
 
@@ -53,8 +53,8 @@ const blogJsonLd = {
       '@type': 'ItemList',
       '@id': `${SITE_URL}/blog#post-list`,
       name: 'Parvah Blog Articles',
-      numberOfItems: blogPostsList.length,
-      itemListElement: blogPostsList.map((post, index) => ({
+      numberOfItems: blogPostsIndexableList.length,
+      itemListElement: blogPostsIndexableList.map((post, index) => ({
         '@type': 'ListItem',
         position: index + 1,
         url: `${SITE_URL}/blog/${post.slug}`,
@@ -65,8 +65,8 @@ const blogJsonLd = {
 };
 
 export default function BlogPage() {
-  const featured = blogPostsList.filter((p) => p.featured);
-  const rest = blogPostsList.filter((p) => !p.featured);
+  const featured = blogPostsIndexableList.filter((p) => p.featured);
+  const rest = blogPostsIndexableList.filter((p) => !p.featured);
 
   return (
     <>
@@ -84,9 +84,8 @@ export default function BlogPage() {
             <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm font-semibold text-teal-800">
               <Link href="/random-video-chat" className="hover:underline">Random video chat</Link>
               <Link href="/omegle-alternative" className="hover:underline">Omegle alternative</Link>
-              <Link href="/no-signup-video-chat" className="hover:underline">No signup</Link>
-              <Link href="/no-signup-video-chat" className="hover:underline">Anonymous chat</Link>
-              <Link href="/omegle-alternative" className="hover:underline">Chatroulette alternative</Link>
+              <Link href="/no-signup-video-chat" className="hover:underline">No signup / anonymous chat</Link>
+              <Link href="/omegle-alternative" className="hover:underline">Omegle &amp; Chatroulette alternatives</Link>
               <Link href="/blog/best-omegle-alternatives-2026" className="hover:underline">Best alternatives 2026</Link>
             </div>
             <a href="/blog/rss.xml" className="inline-block text-sm font-semibold text-teal-700 hover:underline">
@@ -128,10 +127,10 @@ export default function BlogPage() {
 
           <nav aria-labelledby="blog-archive-heading" className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8">
             <h2 id="blog-archive-heading" className="text-lg font-bold text-slate-900 mb-4">
-              All articles ({blogPostsList.length})
+              All articles ({blogPostsIndexableList.length})
             </h2>
             <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-2 text-sm">
-              {blogPostsList.map((post) => (
+              {blogPostsIndexableList.map((post) => (
                 <li key={post.slug}>
                   <Link href={`/blog/${post.slug}`} className="text-indigo-600 hover:underline">
                     {post.title}

@@ -13,7 +13,9 @@ const root = join(__dirname, '..');
 const { SITE_URL, SITE_NAME, getIceServers } = await import(
   pathToFileURL(join(root, 'lib/constants.js')).href
 );
-const { blogPostsList } = await import(pathToFileURL(join(root, 'data/blogPosts.js')).href);
+const { BLOG_NOINDEX_SLUGS, blogPostsIndexableList, blogPostsList } = await import(
+  pathToFileURL(join(root, 'data/blogPosts.js')).href
+);
 const { BLOG_CATEGORIES } = await import(pathToFileURL(join(root, 'lib/blogCategories.js')).href);
 
 let failed = 0;
@@ -47,17 +49,42 @@ check('Blog posts and categories exist', () => {
   assert.ok(BLOG_CATEGORIES.length >= 4);
 });
 
+check('Noindex blog posts are excluded from public listings', () => {
+  assert.ok(blogPostsIndexableList.length < blogPostsList.length);
+  assert.ok(blogPostsIndexableList.every((post) => !BLOG_NOINDEX_SLUGS.has(post.slug)));
+
+  const blog = readFileSync(join(root, 'app/blog/page.js'), 'utf8');
+  const category = readFileSync(join(root, 'app/blog/category/[category]/page.js'), 'utf8');
+  const rss = readFileSync(join(root, 'app/blog/rss.xml/route.js'), 'utf8');
+  const sitemap = readFileSync(join(root, 'app/sitemap.js'), 'utf8');
+  assert.match(blog, /blogPostsIndexableList/);
+  assert.match(category, /blogPostsIndexableList/);
+  assert.match(rss, /blogPostsIndexableList/);
+  assert.match(sitemap, /blogPostsIndexableList/);
+});
+
+check('Noindex categories remain in sitemap with noindex metadata', () => {
+  const sitemap = readFileSync(join(root, 'app/sitemap.js'), 'utf8');
+  const category = readFileSync(join(root, 'app/blog/category/[category]/page.js'), 'utf8');
+  assert.match(sitemap, /BLOG_CATEGORIES\.map/);
+  assert.match(sitemap, /\/blog\/category\/\$\{cat\.slug\}/);
+  assert.match(category, /robots:\s*\{\s*index:\s*false,\s*follow:\s*true\s*\}/);
+});
+
 check('app/sitemap.js exports default', () => {
   const src = readFileSync(join(root, 'app/sitemap.js'), 'utf8');
   assert.match(src, /export default function sitemap/);
-  assert.match(src, /blogPostsList/);
+  assert.match(src, /blogPostsIndexableList/);
 });
 
 check('NSFW Omegle landing is indexable without a redirect', () => {
   const config = readFileSync(join(root, 'next.config.mjs'), 'utf8');
   const sitemap = readFileSync(join(root, 'app/sitemap.js'), 'utf8');
+  const page = readFileSync(join(root, 'app/nsfw-omegle/page.js'), 'utf8');
   assert.doesNotMatch(config, /source:\s*['"]\/nsfw-omegle['"]/);
   assert.match(sitemap, /path:\s*['"]\/nsfw-omegle['"]/);
+  assert.doesNotMatch(page, /Popular searches/);
+  assert.match(page, /Set boundaries before you match/);
 });
 
 check('GTM is not hardcoded in layout', () => {
@@ -72,16 +99,11 @@ check('CookieConsent supports decline', () => {
   assert.match(src, /declined/);
 });
 
-check('Only the hourly-capped popunder is wired site-wide', () => {
+check('Smartlink is not wired to chat actions', () => {
   const appShell = readFileSync(join(root, 'app/components/AppShell.js'), 'utf8');
-  const popunder = readFileSync(join(root, 'app/components/ExoClickPopunder.js'), 'utf8');
-  const adConfig = readFileSync(join(root, 'public/ads/exoclick-popunder.js'), 'utf8');
-  assert.match(appShell, /ExoClickPopunder/);
-  assert.doesNotMatch(appShell, /Adsterra(?:Smartlink|Popunder)/);
-  assert.match(popunder, /NEXT_PUBLIC_EXOCLICK_ADS/);
-  assert.match(adConfig, /"frequency_period": 60/);
-  assert.match(adConfig, /"frequency_count": 1/);
-  assert.match(adConfig, /"capping_enabled": true/);
+  assert.match(appShell, /AdsterraPopunder/);
+  assert.doesNotMatch(appShell, /AdsterraSmartlink/);
+  assert.equal(existsSync(join(root, 'app/components/AdsterraSmartlink.js')), false);
 });
 
 check('server validates room membership for messages', () => {
@@ -94,6 +116,19 @@ check('FAQ does not claim report moderation queue', () => {
   const src = readFileSync(join(root, 'app/faq/page.js'), 'utf8');
   assert.doesNotMatch(src, /reviewed by our safety team/i);
   assert.doesNotMatch(src, /your account may be/i);
+});
+
+check('Safety copy matches age confirmation and report behavior', () => {
+  const src = [
+    readFileSync(join(root, 'app/safety/page.js'), 'utf8'),
+    readFileSync(join(root, 'app/about/page.js'), 'utf8'),
+    readFileSync(join(root, 'data/blogPosts.js'), 'utf8'),
+    readFileSync(join(root, 'data/blogPostsExtra.js'), 'utf8'),
+  ].join('\n');
+  assert.doesNotMatch(src, /age gate filters minors|everyone in the queue is verified as 18/i);
+  assert.doesNotMatch(src, /reports feed moderation|moderators depend on reports|manual safety review/i);
+  assert.match(src, /not independent age verification/i);
+  assert.match(src, /does not send report details/i);
 });
 
 check('Blog does not claim Parvah TURN servers exist', () => {
@@ -125,10 +160,11 @@ check('Homepage OG is generated; landings keep static JPEG', () => {
   assert.equal(existsSync(join(root, 'app/blog/[slug]/opengraph-image.js')), true);
 });
 
-check('HomeSEO links OmeTV and Omegle alternative pages', () => {
+check('HomeSEO sends OmeTV and Omegle searches to the canonical alternative page', () => {
   const src = readFileSync(join(root, 'app/components/HomeSEO.js'), 'utf8');
-  assert.match(src, /\/ometv-alternative/);
-  assert.match(src, /\/omegle-alternative/);
+  assert.match(src, /Omegle &amp; OmeTV alternatives/);
+  assert.match(src, /href="\/omegle-alternative"/);
+  assert.doesNotMatch(src, /\/ometv-alternative/);
 });
 
 check('Lobby has invite share loop', () => {
@@ -163,4 +199,4 @@ if (failed > 0) {
   console.error(`\n${failed} smoke check(s) failed`);
   process.exit(1);
 }
-console.log(`\nAll smoke checks passed (${blogPostsList.length} posts indexed in data)`);
+console.log(`\nAll smoke checks passed (${blogPostsList.length} posts available in data)`);

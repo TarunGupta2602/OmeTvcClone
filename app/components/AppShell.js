@@ -5,7 +5,6 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import CookieConsent from './CookieConsent';
 import AdsterraPopunder from './AdsterraPopunder';
-import AdsterraSmartlink from './AdsterraSmartlink';
 import { ChatLayoutProvider, useChatLayout } from '../context/ChatLayoutContext';
 
 function ShellInner({ children }) {
@@ -22,7 +21,6 @@ function ShellInner({ children }) {
       {!hideFooter && <Footer />}
       <CookieConsent />
       <AdsterraPopunder />
-      <AdsterraSmartlink />
     </>
   );
 }

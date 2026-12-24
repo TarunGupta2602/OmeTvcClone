@@ -215,7 +215,7 @@ export const gscBlogPostsMap = {
       <p>For more conversation tips, check out our guide on <a href="/blog/talk-to-strangers-video-chat">how to talk to strangers on video chat</a>.</p>
 
       <h2>5 Common Mistakes Beginners Make</h2>
-      <p>Most people skip within the first 10 seconds. Here is why — and how to fix it:</p>
+      <p>First impressions can shape whether a conversation continues. These practical habits can make it easier to start a comfortable conversation:</p>
       <ul>
         <li><strong>Bad lighting:</strong> If your face is dark or backlit, people skip immediately. Face a light source, not a window behind you.</li>
         <li><strong>Asking for socials too early:</strong> “Instagram?” in the first minute gets you skipped. Build a conversation first.</li>

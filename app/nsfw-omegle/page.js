@@ -8,7 +8,7 @@ export const metadata = buildSeoLandingMetadata('nsfw-omegle');
 const faqs = [
   {
     q: 'Is this an NSFW Omegle alternative?',
-    a: 'Yes. Parvah is free 18+ random video chat where consenting adults can have NSFW conversations when mutual. Unlike Omegle, Parvah has a strict age gate and built-in report tools.',
+    a: 'Yes. Parvah is free random video chat for adults. Users must confirm they are 18+ before matching; this is an age confirmation, not independent age verification. Report tools are available.',
   },
   {
     q: 'Is NSFW content allowed?',
@@ -70,12 +70,12 @@ export default function NsfwOmeglePage() {
             title: 'Why search for NSFW Omegle alternatives',
             paragraphs: [
               'People searching NSFW Omegle or Omegle NSFW want adult video chat where explicit content is possible between consenting adults. Parvah is that alternative: 18+ only, random 1-on-1 matching, and no signup.',
-              'Unlike Omegle, Parvah has a strict age gate and built-in report tools. NSFW content is allowed when both adults consent — never forced or guaranteed.',
+              'Parvah asks users to confirm they are 18+ before matching; it does not independently verify age. Report tools are available, and NSFW content is allowed only when both adults consent.',
               'The key difference is consent-first design. On Parvah, you and your match decide the tone together. If someone is not interested in NSFW topics, respect that and skip.',
             ],
             bullets: [
               'Free NSFW Omegle alternative',
-              '18+ age verification',
+              '18+ age confirmation',
               'Consent-first adult chat',
               'WebRTC peer-to-peer video',
               'No signup or registration',
@@ -83,7 +83,6 @@ export default function NsfwOmeglePage() {
             links: [
               { href: '/', label: 'Start NSFW video chat' },
               { href: '/adult-video-chat', label: 'Adult video chat' },
-              { href: '/nsfw-video-chat', label: 'NSFW video chat' },
             ],
           },
           {
@@ -91,7 +90,7 @@ export default function NsfwOmeglePage() {
             paragraphs: [
               'Omegle shut down in 2023. Parvah carries forward the random stranger chat spirit with modern safety: age gate, report button, and WebRTC privacy.',
               'NSFW searches on Parvah land on adult video chat pages where mutual consent decides the tone — not a porn archive.',
-              'While Omegle had minimal moderation, Parvah enforces an 18+ age gate and provides report tools for abuse. This creates a safer environment for adult chat.',
+              'Parvah displays an 18+ age confirmation before matching and provides report tools for abuse.',
             ],
             bullets: [
               'Omegle shut down in 2023',
@@ -101,8 +100,7 @@ export default function NsfwOmeglePage() {
             ],
             links: [
               { href: '/omegle-alternative', label: 'Omegle alternative' },
-              { href: '/ometv-alternative', label: 'OmeTV alternative' },
-              { href: '/omegle-18', label: 'Omegle 18+ alternative' },
+              { href: '/adult-video-chat', label: 'Adult video chat' },
             ],
           },
           {
@@ -125,31 +123,27 @@ export default function NsfwOmeglePage() {
             ],
           },
           {
-            title: 'Popular searches for NSFW Omegle alternatives',
+            title: 'Set boundaries before you match',
             paragraphs: [
-              'Users also search NSFW Omegle, Omegle NSFW, NSFW Omegle alternative, adult Omegle, and Omegle adult. All these searches lead to the same experience: free 18+ random video chat.',
-              'Other related searches include NSFW video chat, adult video chat, adult chat, intimate chat, and 18+ video chat. Parvah covers all these intents with consent-first design.',
+              'Random matching cannot guarantee who you will meet or what kind of conversation they want. Start with a respectful greeting and agree on the tone together; adult or flirty conversation should only continue when both people want it.',
+              'Do not share identifying details or move to payment links sent by strangers. Use Next to leave any conversation, and email safety@parvah.online about serious safety concerns.',
             ],
             bullets: [
-              'NSFW Omegle',
-              'Omegle NSFW',
-              'Adult Omegle',
-              'NSFW video chat',
-              'Adult video chat',
+              'Confirm shared interest before changing the conversation',
+              'Keep your address, phone, and financial details private',
+              'Use Next to leave at any time',
+              'Use Report to block and skip a peer for your session',
             ],
             links: [
-              { href: '/nsfw-video-chat', label: 'NSFW video chat' },
               { href: '/adult-video-chat', label: 'Adult video chat' },
-              { href: '/omegle-adult', label: 'Omegle adult alternative' },
+              { href: '/omegle-alternative', label: 'Omegle alternative' },
             ],
           },
         ]}
         faqs={faqs}
         relatedLinks={[
-          { href: '/nsfw-video-chat', label: 'NSFW video chat' },
           { href: '/adult-video-chat', label: 'Adult video chat' },
           { href: '/omegle-alternative', label: 'Omegle alternative' },
-          { href: '/hot-video-chat', label: 'Hot video chat' },
         ]}
       />
     </>

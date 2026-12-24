@@ -135,8 +135,8 @@ export const marketingBlogPostsMap = {
       <p>You join a live queue. The system pairs you with another available adult. You talk on video (and usually text). Either person can skip. That loop is the entire product.</p>
       <h2>Desktop vs mobile</h2>
       <p>Modern mobile browsers handle WebRTC well. Allow camera permissions, prefer Wi‑Fi, and close heavy apps if video stutters. No Play Store install is required for browser chat.</p>
-      <h2>India and worldwide use</h2>
-      <p>Random video chat is popular across India, the US, and many other regions because it needs only a phone browser. Expect mixed languages and time zones — that is part of the fun.</p>
+      <h2>Using video chat across regions</h2>
+      <p>Browser-based video chat can be used from many regions with a compatible device and network. You may meet people across languages and time zones; matching is random, so locations are not guaranteed.</p>
       <h2>Flirty chats vs friendly chats</h2>
       <p>Some strangers want friendship. Some want flirty energy. Read the room. Consenting adults can keep it playful; pressure is not allowed. See <a href="/flirty-video-chat">flirty video chat</a> if that is your intent.</p>
       <h2>Safety checklist</h2>
