@@ -99,11 +99,20 @@ check('CookieConsent supports decline', () => {
   assert.match(src, /declined/);
 });
 
-check('Smartlink is not wired to chat actions', () => {
+check('Ads stay age-gated and rate-limited', () => {
   const appShell = readFileSync(join(root, 'app/components/AppShell.js'), 'utf8');
   assert.match(appShell, /AdsterraPopunder/);
-  assert.doesNotMatch(appShell, /AdsterraSmartlink/);
-  assert.equal(existsSync(join(root, 'app/components/AdsterraSmartlink.js')), false);
+  assert.match(appShell, /AdsterraSmartlink/);
+  assert.match(appShell, /AdsterraSocialBar/);
+  assert.equal(existsSync(join(root, 'app/components/AdsterraSmartlink.js')), true);
+
+  const smartlink = readFileSync(join(root, 'app/components/AdsterraSmartlink.js'), 'utf8');
+  assert.match(smartlink, /parvah_age_confirmed/);
+  assert.match(smartlink, /COOLDOWN/);
+
+  const popunder = readFileSync(join(root, 'app/components/AdsterraPopunder.js'), 'utf8');
+  assert.match(popunder, /pointerdown/);
+  assert.match(popunder, /parvah_age_confirmed/);
 });
 
 check('server validates room membership for messages', () => {

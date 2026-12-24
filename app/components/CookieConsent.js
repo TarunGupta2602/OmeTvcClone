@@ -24,8 +24,10 @@ export default function CookieConsent() {
   useEffect(() => {
     const current = localStorage.getItem(CONSENT_STORAGE_KEY);
     if (current !== 'accepted' && current !== 'declined') {
-      setVisible(true);
+      const timeoutId = window.setTimeout(() => setVisible(true), 0);
+      return () => window.clearTimeout(timeoutId);
     }
+    return undefined;
   }, []);
 
   if (!visible) return null;

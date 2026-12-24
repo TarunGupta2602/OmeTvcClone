@@ -35,10 +35,6 @@ export default function Navbar({ minimal = false }) {
     };
   }, [mobileMenuOpen]);
 
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
-
   const mobileMenu = (
     <>
       {mobileMenuOpen && (

@@ -4,14 +4,14 @@ import { useEffect } from 'react';
 
 /**
  * Adsterra Popunder for parvah.online
- * Loads at most once every six hours per user
+ * Loads once on the user's first interaction, then at most once every twelve hours.
  */
 export default function AdsterraPopunder() {
   useEffect(() => {
     if (typeof window === 'undefined' || window.__parvahAdsterraPopunder) return;
 
     const STORAGE_KEY = 'parvah_popunder_last_trigger';
-    const COOLDOWN = 6 * 60 * 60 * 1000;
+    const COOLDOWN = 12 * 60 * 60 * 1000;
     const initialize = () => {
       if (window.__parvahAdsterraPopunder) return;
 
@@ -32,9 +32,19 @@ export default function AdsterraPopunder() {
 
     let retryTimeout;
     let observer;
+    let interacted = false;
     const ageGatePending =
       localStorage.getItem('parvah_age_confirmed') !== 'true' ||
       document.querySelector('[data-age-gate]');
+
+    const waitForInteraction = () => {
+      if (interacted) return;
+      interacted = true;
+      document.removeEventListener('pointerdown', waitForInteraction);
+      document.removeEventListener('keydown', waitForInteraction);
+      initialize();
+    };
+
     if (ageGatePending) {
       observer = new MutationObserver(() => {
         if (
@@ -42,17 +52,21 @@ export default function AdsterraPopunder() {
           !document.querySelector('[data-age-gate]')
         ) {
           observer.disconnect();
-          initialize();
+          document.addEventListener('pointerdown', waitForInteraction, { once: true });
+          document.addEventListener('keydown', waitForInteraction, { once: true });
         }
       });
       observer.observe(document.body, { childList: true, subtree: true });
     } else {
-      initialize();
+      document.addEventListener('pointerdown', waitForInteraction, { once: true });
+      document.addEventListener('keydown', waitForInteraction, { once: true });
     }
 
     return () => {
       observer?.disconnect();
       window.clearTimeout(retryTimeout);
+      document.removeEventListener('pointerdown', waitForInteraction);
+      document.removeEventListener('keydown', waitForInteraction);
     };
   }, []);
 

@@ -64,8 +64,12 @@ export default function ChatPage() {
   const prevMessageCountRef = useRef(0);
 
   useEffect(() => {
-    setAgeConfirmed(hasAgeConfirmation());
-    setShowAgeGate(!hasAgeConfirmation());
+    const timeoutId = window.setTimeout(() => {
+      const confirmed = hasAgeConfirmation();
+      setAgeConfirmed(confirmed);
+      setShowAgeGate(!confirmed);
+    }, 0);
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   useEffect(() => {
@@ -92,12 +96,6 @@ export default function ChatPage() {
   useEffect(() => {
     chatBottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
-
-  useEffect(() => {
-    if (mobileTab === 'chat') {
-      setUnreadCount(0);
-    }
-  }, [mobileTab]);
 
   useEffect(() => {
     if (messages.length < prevMessageCountRef.current) {
@@ -375,7 +373,7 @@ export default function ChatPage() {
     dragRef.current = { startX: clientX - pipPosition.x, startY: clientY - pipPosition.y };
   };
 
-  const handleDragMove = (e) => {
+  const handleDragMove = useCallback((e) => {
     if (!isDragging) return;
     e.preventDefault();
     const clientX = e.touches ? e.touches[0].clientX : e.clientX;
@@ -390,15 +388,15 @@ export default function ChatPage() {
       x: Math.max(0, Math.min(newX, maxX)),
       y: Math.max(0, Math.min(newY, maxY)),
     });
-  };
+  }, [isDragging]);
 
-  const handleDragEnd = (e) => {
+  const handleDragEnd = useCallback((e) => {
     setIsDragging(false);
     const clientX = e.changedTouches ? e.changedTouches[0].clientX : e.clientX;
     const clientY = e.changedTouches ? e.changedTouches[0].clientY : e.clientY;
     const movement = Math.sqrt((clientX - dragStart.x) ** 2 + (clientY - dragStart.y) ** 2);
     if (movement < 5) setIsLocalVideoFullscreen(!isLocalVideoFullscreen);
-  };
+  }, [dragStart.x, dragStart.y, isLocalVideoFullscreen]);
 
   useEffect(() => {
     if (!isDragging) return undefined;
@@ -412,7 +410,7 @@ export default function ChatPage() {
       window.removeEventListener('touchmove', handleDragMove);
       window.removeEventListener('touchend', handleDragEnd);
     };
-  }, [isDragging, dragStart, pipPosition, isLocalVideoFullscreen]);
+  }, [isDragging, handleDragMove, handleDragEnd]);
 
   useEffect(() => () => stopMedia(), [stopMedia]);
 
@@ -488,7 +486,10 @@ export default function ChatPage() {
                 <button
                   key={id}
                   type="button"
-                  onClick={() => setMobileTab(id)}
+                  onClick={() => {
+                    setMobileTab(id);
+                    if (id === 'chat') setUnreadCount(0);
+                  }}
                   className={`chat-mobile-tab ${mobileTab === id ? 'chat-mobile-tab-active' : ''}`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />

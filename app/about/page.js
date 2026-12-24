@@ -228,7 +228,7 @@ export default function AboutPage() {
               <div className="w-10 h-10 rounded-full bg-purple-600 text-white font-black text-lg flex items-center justify-center mx-auto shadow-md">
                 2
               </div>
-              <h3 className="font-extrabold text-slate-900 text-base">Click "Start Match"</h3>
+              <h3 className="font-extrabold text-slate-900 text-base">Click &quot;Start Match&quot;</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Our WebRTC signaling server finds an available random partner and connects your video feed instantly.
               </p>
@@ -240,7 +240,7 @@ export default function AboutPage() {
               </div>
               <h3 className="font-extrabold text-slate-900 text-base">Chat & Skip anytime</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Enjoy real-time video & text chat. Hit "Next" to instantly move to another stranger at any time.
+                Enjoy real-time video & text chat. Hit &quot;Next&quot; to instantly move to another stranger at any time.
               </p>
             </div>
           </div>

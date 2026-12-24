@@ -198,7 +198,7 @@ export default function FAQPage() {
           <div className="p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-indigo-600 via-purple-600 to-rose-600 text-white shadow-2xl space-y-6 text-center">
             <h2 className="text-2xl sm:text-3xl font-black">Still Have Questions?</h2>
             <p className="text-slate-100 text-sm max-w-xl mx-auto opacity-90">
-              Can't find the answer you're looking for? Contact our support team for assistance.
+              Can&apos;t find the answer you&apos;re looking for? Contact our support team for assistance.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link

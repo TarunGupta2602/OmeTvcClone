@@ -42,7 +42,7 @@ export default function NotFound() {
             Lost in Cyberspace?
           </h2>
           <p className="text-sm text-slate-400 max-w-md mx-auto leading-relaxed">
-            The page you are trying to access doesn't exist on Parvah, was moved, or had its address changed. Don't worry, your next conversation is just a click away!
+            The page you are trying to access doesn&apos;t exist on Parvah, was moved, or had its address changed. Don&apos;t worry, your next conversation is just a click away!
           </p>
         </div>
 

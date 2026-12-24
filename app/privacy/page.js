@@ -125,7 +125,7 @@ To exercise any privacy rights, contact privacy@parvah.online.`,
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <div className="text-xs text-slate-700 leading-relaxed">
-            <strong className="font-extrabold text-slate-900">Key Takeaway:</strong> Parvah video and audio streams run directly peer-to-peer (P2P). Your video feed is transmitted directly to your chat partner's browser and is never recorded or stored on our servers.
+            <strong className="font-extrabold text-slate-900">Key Takeaway:</strong> Parvah video and audio streams run directly peer-to-peer (P2P). Your video feed is transmitted directly to your chat partner&apos;s browser and is never recorded or stored on our servers.
           </div>
         </div>
 
