@@ -19,6 +19,28 @@ export const BLOG_NOINDEX_SLUGS = new Set([
   'free-live-porn-chat',
   'free-hot-video-chat-no-signup',
   'hot-flirty-video-chat-tips',
+  'best-dating-site',
+]);
+
+export const BLOG_REDIRECT_SLUGS = new Set([
+  '18-plus-video-chat',
+  'best-adult-video-chat-sites-2026',
+  'adult-webcam-chat-free-no-signup',
+  'talk-to-strangers-18-plus-video',
+  'nsfw-video-chat-with-strangers-18-plus',
+  'ometv-nsfw-alternative',
+  'omegle-alternative-india',
+  'best-ometv-alternative-free-browser',
+  'what-replaced-omegle-in-2026',
+  'omegle-alternatives-why-parvah-is-better',
+  'flirty-video-chat-online-free-guide',
+  'how-to-flirt-on-random-video-chat',
+  'free-video-chat-with-girls-online',
+  'free-video-chat-strangers-no-signup',
+  'free-random-cam-chat',
+  'how-to-talk-to-strangers-online-video-chat',
+  'random-video-chat-for-language-practice',
+  'make-real-friends-random-video-chat',
 ]);
 
 const coreBlogPostsMap = {
@@ -1879,7 +1901,7 @@ export const blogPostsList = [
     readTime: '8 min read',
     featured: true,
   },
-];
+].filter((post) => !BLOG_REDIRECT_SLUGS.has(post.slug));
 
 export const blogPostsIndexableList = blogPostsList.filter(
   (post) => !BLOG_NOINDEX_SLUGS.has(post.slug),

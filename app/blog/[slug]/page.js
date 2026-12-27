@@ -8,7 +8,12 @@ import BlogAuthorCard from '../../components/BlogAuthorCard';
 import BlogPostCover from '../../components/BlogPostCover';
 import { BlogCardThumbnail } from '../../components/BlogCard';
 import { SITE_NAME, SITE_URL } from '../../../lib/constants';
-import { BLOG_NOINDEX_SLUGS, blogPostsMap, blogPostsList } from '../../../data/blogPosts';
+import {
+  BLOG_NOINDEX_SLUGS,
+  BLOG_REDIRECT_SLUGS,
+  blogPostsMap,
+  blogPostsList,
+} from '../../../data/blogPosts';
 import {
   enrichPost,
   getRelatedPosts,
@@ -26,6 +31,8 @@ const CATEGORY_STYLES = {
   Privacy: 'bg-teal-50 text-teal-900 ring-teal-200',
 };
 
+const EXCLUDED_BLOG_SLUGS = new Set([...BLOG_NOINDEX_SLUGS, ...BLOG_REDIRECT_SLUGS]);
+
 export async function generateStaticParams() {
   return Object.keys(blogPostsMap).map((slug) => ({ slug }));
 }
@@ -37,7 +44,7 @@ export async function generateMetadata({ params }) {
 
   const post = enrichPost(slug, raw);
   const seoTitle = post.seoTitle;
-  const shouldIndex = !BLOG_NOINDEX_SLUGS.has(slug);
+  const shouldIndex = !EXCLUDED_BLOG_SLUGS.has(slug);
 
   return {
     title: seoTitle,
@@ -102,10 +109,10 @@ export default async function BlogPostPage({ params }) {
   if (!raw) notFound();
 
   const post = enrichPost(slug, raw);
-  const related = getRelatedPosts(slug, post.category, blogPostsMap, 3, BLOG_NOINDEX_SLUGS).map(
+  const related = getRelatedPosts(slug, post.category, blogPostsMap, 3, EXCLUDED_BLOG_SLUGS).map(
     ([s, p]) => enrichPost(s, p)
   );
-  const { prev, next } = getAdjacentPosts(slug, blogPostsList, BLOG_NOINDEX_SLUGS);
+  const { prev, next } = getAdjacentPosts(slug, blogPostsList, EXCLUDED_BLOG_SLUGS);
   const jsonLd = buildBlogJsonLd(post);
   const categoryStyle = CATEGORY_STYLES[post.category] || 'bg-slate-100 text-slate-700 ring-slate-200';
 

@@ -162,6 +162,31 @@ const nextConfig = {
         destination: '/random-video-chat',
         permanent: true,
       },
+      // Consolidated blog posts -> final landing pages or canonical guides
+      ...[
+        ['/blog/18-plus-video-chat', '/adult-video-chat'],
+        ['/blog/best-adult-video-chat-sites-2026', '/adult-video-chat'],
+        ['/blog/adult-webcam-chat-free-no-signup', '/adult-video-chat'],
+        ['/blog/talk-to-strangers-18-plus-video', '/adult-video-chat'],
+        ['/blog/nsfw-video-chat-with-strangers-18-plus', '/adult-video-chat'],
+        ['/blog/ometv-nsfw-alternative', '/omegle-alternative'],
+        ['/blog/omegle-alternative-india', '/omegle-alternative'],
+        ['/blog/best-ometv-alternative-free-browser', '/omegle-alternative'],
+        ['/blog/what-replaced-omegle-in-2026', '/blog/best-omegle-alternatives-2026'],
+        ['/blog/omegle-alternatives-why-parvah-is-better', '/blog/best-omegle-alternatives-2026'],
+        ['/blog/flirty-video-chat-online-free-guide', '/flirty-video-chat'],
+        ['/blog/how-to-flirt-on-random-video-chat', '/flirty-video-chat'],
+        ['/blog/free-video-chat-with-girls-online', '/chat-with-girls'],
+        ['/blog/free-video-chat-strangers-no-signup', '/no-signup-video-chat'],
+        ['/blog/free-random-cam-chat', '/random-video-chat'],
+        ['/blog/how-to-talk-to-strangers-online-video-chat', '/blog/talk-to-strangers-video-chat'],
+        ['/blog/random-video-chat-for-language-practice', '/blog/language-practice-video-chat'],
+        ['/blog/make-real-friends-random-video-chat', '/blog/meet-new-people-online-video-chat'],
+      ].map(([source, destination]) => ({
+        source,
+        destination,
+        statusCode: 301,
+      })),
     ];
   },
   async headers() {

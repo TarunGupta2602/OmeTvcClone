@@ -110,7 +110,7 @@ export default function OmetvAlternativePage() {
             ],
             links: [
               { href: '/', label: 'Try the free OmeTV alternative' },
-              { href: '/blog/ometv-nsfw-alternative', label: 'OmeTV NSFW alternative' },
+              { href: '/omegle-alternative', label: 'OmeTV NSFW alternative' },
               { href: '/live-video-chat', label: 'Live video chat' },
             ],
           },
@@ -139,7 +139,7 @@ export default function OmetvAlternativePage() {
             ],
             links: [
               { href: '/no-signup-video-chat', label: 'No signup video chat' },
-              { href: '/blog/best-ometv-alternative-free-browser', label: 'OmeTV alternative comparison guide' },
+              { href: '/omegle-alternative', label: 'OmeTV alternative comparison guide' },
             ],
           },
           {
@@ -174,7 +174,7 @@ export default function OmetvAlternativePage() {
           { href: '/omegle-alternative', label: 'Omegle Alternative' },
           { href: '/random-video-chat', label: 'Random Video Chat' },
           { href: '/video-chat-with-strangers', label: 'Video Chat with Strangers' },
-          { href: '/blog/best-ometv-alternative-free-browser', label: 'Best OmeTV alternative (guide)' },
+          { href: '/omegle-alternative', label: 'Best OmeTV alternative (guide)' },
           { href: '/blog/ometv-vs-omegle-vs-parvah-comparison', label: 'OmeTV vs Omegle vs Parvah' },
           { href: '/safety', label: 'Safety Guidelines' },
         ]}

@@ -13,9 +13,12 @@ const root = join(__dirname, '..');
 const { SITE_URL, SITE_NAME, getIceServers } = await import(
   pathToFileURL(join(root, 'lib/constants.js')).href
 );
-const { BLOG_NOINDEX_SLUGS, blogPostsIndexableList, blogPostsList } = await import(
-  pathToFileURL(join(root, 'data/blogPosts.js')).href
-);
+const {
+  BLOG_NOINDEX_SLUGS,
+  BLOG_REDIRECT_SLUGS,
+  blogPostsIndexableList,
+  blogPostsList,
+} = await import(pathToFileURL(join(root, 'data/blogPosts.js')).href);
 const { BLOG_CATEGORIES } = await import(pathToFileURL(join(root, 'lib/blogCategories.js')).href);
 
 let failed = 0;
@@ -50,6 +53,7 @@ check('Blog posts and categories exist', () => {
 });
 
 check('Noindex blog posts are excluded from public listings', () => {
+  assert.ok(BLOG_NOINDEX_SLUGS.has('best-dating-site'));
   assert.ok(blogPostsIndexableList.length < blogPostsList.length);
   assert.ok(blogPostsIndexableList.every((post) => !BLOG_NOINDEX_SLUGS.has(post.slug)));
 
@@ -63,11 +67,20 @@ check('Noindex blog posts are excluded from public listings', () => {
   assert.match(sitemap, /blogPostsIndexableList/);
 });
 
-check('Noindex categories remain in sitemap with noindex metadata', () => {
+check('Redirected blog posts are excluded from public listings', () => {
+  const listedSlugs = new Set(blogPostsList.map((post) => post.slug));
+  const indexableSlugs = new Set(blogPostsIndexableList.map((post) => post.slug));
+  for (const slug of BLOG_REDIRECT_SLUGS) {
+    assert.equal(listedSlugs.has(slug), false, `${slug} remains in the blog list`);
+    assert.equal(indexableSlugs.has(slug), false, `${slug} remains indexable`);
+  }
+});
+
+check('Noindex categories are excluded from sitemap and metadata', () => {
   const sitemap = readFileSync(join(root, 'app/sitemap.js'), 'utf8');
   const category = readFileSync(join(root, 'app/blog/category/[category]/page.js'), 'utf8');
-  assert.match(sitemap, /BLOG_CATEGORIES\.map/);
-  assert.match(sitemap, /\/blog\/category\/\$\{cat\.slug\}/);
+  assert.doesNotMatch(sitemap, /BLOG_CATEGORIES\.map/);
+  assert.doesNotMatch(sitemap, /\/blog\/category\/\$\{cat\.slug\}/);
   assert.match(category, /robots:\s*\{\s*index:\s*false,\s*follow:\s*true\s*\}/);
 });
 

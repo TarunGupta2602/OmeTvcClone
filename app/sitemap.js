@@ -1,9 +1,8 @@
 import { SITE_URL } from '../lib/constants';
-import { BLOG_CATEGORIES } from '../lib/blogCategories';
 import { blogPostsIndexableList, blogPostsMap } from '../data/blogPosts';
 
 const staticRoutes = [
-  { path: '', lastModified: '2026-12-24' },
+  { path: '', lastModified: '2026-12-27' },
   { path: '/random-video-chat', lastModified: '2026-12-24' },
   { path: '/adult-video-chat', lastModified: '2026-12-21' },
   { path: '/omegle-alternative', lastModified: '2026-12-21' },
@@ -17,7 +16,7 @@ const staticRoutes = [
   { path: '/contact', lastModified: '2026-09-01' },
   { path: '/privacy', lastModified: '2026-09-01' },
   { path: '/terms', lastModified: '2026-09-01' },
-  { path: '/blog', lastModified: '2026-11-26' },
+  { path: '/blog', lastModified: '2026-12-27' },
 ];
 
 export default function sitemap() {
@@ -26,11 +25,6 @@ export default function sitemap() {
   const pages = staticRoutes.map(({ path, lastModified }) => ({
     url: `${SITE_URL}${path}`,
     lastModified: new Date(lastModified),
-  }));
-
-  const categories = BLOG_CATEGORIES.map((cat) => ({
-    url: `${SITE_URL}/blog/category/${cat.slug}`,
-    lastModified: new Date('2026-11-26'),
   }));
 
   const posts = blogPostsIndexableList.map((post) => {
@@ -42,5 +36,5 @@ export default function sitemap() {
     };
   });
 
-  return [...pages, ...categories, ...posts];
+  return [...pages, ...posts];
 }
