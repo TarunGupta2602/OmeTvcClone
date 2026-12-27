@@ -32,27 +32,27 @@ export const metadata = {
 const faqs = [
   {
     q: 'What is the best free Omegle alternative in 2026?',
-    a: 'Parvah is a free Omegle alternative. Omegle shut down in 2023. This page is random 1-on-1 video chat in the browser: no signup, no app, adults 18+ only, with Next to skip and Report for abuse.',
+    a: 'Parvah is a free browser-based Omegle alternative for adults 18 and older: no signup, no app, and random 1-on-1 matching. Check the age rule, reporting, privacy, account requirements, honesty and device access before choosing any alternative.',
   },
   {
     q: 'Is Omegle coming back in 2026?',
-    a: 'Omegle shut down permanently in 2023. People searching "Omegle 2026" or "what is the new Omegle" usually want a free random video chat replacement in the browser.',
+    a: 'No. Omegle announced its shutdown in November 2023.',
   },
   {
     q: 'Do I need to sign up for this Omegle alternative?',
-    a: 'No. Confirm you are 18+, allow camera access, and click Start Matching — no email or account.',
+    a: 'No account or email is needed for basic matching on Parvah.',
   },
   {
     q: 'Does it work on mobile?',
-    a: 'Yes. Use Chrome or another modern mobile browser on Wi‑Fi or data. Allow camera and mic — no Play Store app required.',
-  },
-  {
-    q: 'Is flirty or adult chat allowed?',
-    a: 'Yes between consenting adults 18+. Non-consent, underage users, and illegal content are banned.',
+    a: 'Yes. Parvah works in a modern mobile browser; no app is required.',
   },
   {
     q: 'What if someone is inappropriate?',
-    a: 'Hit Next immediately. You do not owe anyone an explanation. If the behavior violates the rules, use the report button. The platform is for consenting adults only.',
+    a: 'Use Next match to leave. Report user is available during a matched chat for rule-breaking behavior.',
+  },
+  {
+    q: 'Is flirty chat allowed between adults?',
+    a: 'Only when both people are adults and clearly consent. Stop if someone is uncomfortable.',
   },
 ];
 
@@ -76,81 +76,57 @@ export default function OmegleAlternativePage() {
         badge="Omegle Alternative · Adults 18+"
         title="Omegle Alternative for Adults (18+): Free, No Signup"
         description={description}
-        highlights={[
-          { title: 'No registration', desc: 'Start instantly — no email, username, or password.' },
-          { title: 'Familiar random 1-on-1 matching', desc: 'Meet one person at a time through random browser matching, for adults 18+.' },
-          { title: 'Works on phones', desc: 'Use a modern mobile or desktop browser without installing an app.' },
-          { title: 'WebRTC privacy', desc: 'Peer-to-peer video when networks allow — streams are not archived on our servers.' },
-          { title: 'Safety built in', desc: '18+ age gate, report button, and skip anytime.' },
-          { title: '100% free matching', desc: 'No credits, no premium unlock to meet strangers.' },
-        ]}
-        comparison={{
-          title: 'Classic Omegle vs this free Omegle alternative',
-          intro:
-            'Omegle shut down in 2023. This page is for people who still want free random video chat with strangers in a browser — no signup, 18+ only.',
-          headers: ['Feature', 'Classic Omegle', 'Parvah (this page)'],
-          rows: [
-            ['Status', 'Permanently closed', 'Live browser matching'],
-            ['Signup', 'No account for basic chat', 'No signup for basic matching'],
-            ['Access', 'Desktop-era web', 'Desktop and mobile browser'],
-            ['Age gate', 'Inconsistent in practice', 'Adults 18+ only'],
-            ['Skip / report', 'Skip existed; tools varied', 'Next + Report in the session'],
-            ['Video', 'Flash then WebRTC era', 'WebRTC peer-to-peer when networks allow'],
-          ],
-        }}
+        showKeyFacts={false}
+        highlights={[]}
+        howToSteps={[]}
         sections={[
           {
-            title: 'Why people search for an adult Omegle alternative in 2026',
+            title: 'What happened to Omegle',
             paragraphs: [
-              'Omegle closed, but search demand never left. Queries like "Omegle alternative 2026" or "what is the new Omegle" all point to the same need: free random video chat with strangers without another heavy app.',
-              'This Omegle alternative focuses on browser matching, no signup, and clear adult rules — so you can talk, flirt, or just meet someone new in seconds. Adults 18+ only.',
-              'Many people use random video chat for language practice, making friends, or casual conversation. The matching is random by design — you meet people you would never algorithmically select. That serendipity is why people keep coming back.',
-            ],
-            bullets: [
-              'Free random video chat with strangers',
-              'Adult / flirty chat allowed between consenting 18+ users',
-              'No signup / no app download',
-              'Skip and report controls',
-            ],
-            links: [
-              { href: '/', label: 'Start matching now' },
-              { href: '/random-video-chat', label: 'Random video chat' },
+              'Omegle announced its shutdown in November 2023. Since then people who liked its simple one-click stranger video chat have looked for alternatives that work in a browser or an app.',
             ],
           },
           {
-            title: 'What to say in your first Omegle-style chat',
-            paragraphs: [
-              'A relaxed, friendly greeting can make it easier to start a conversation. Here are a few low-pressure openers:',
-            ],
-            bullets: [
-              '"Hey — where are you chatting from, roughly?"',
-              '"You caught me mid-evening. Good time or should I let you skip?"',
-              '"Quick check — is my audio coming through okay?"',
-              '"What brings you to random video chat today?"',
-              '"I\'m new here — how does this usually go for you?"',
-            ],
-            links: [
-              { href: '/blog/talk-to-strangers-video-chat', label: 'How to talk to strangers on video chat' },
-              { href: '/blog/language-practice-video-chat', label: 'Language practice on video chat' },
+            title: 'Six things to check before you choose an alternative',
+            steps: [
+              'Age rule: is there a clear 18+ rule and a confirmation step before the camera starts?',
+              'Reporting: is there a Report button, and is it easy to find during a chat?',
+              'Privacy: is video recorded or stored? Read the privacy page before you start.',
+              'Account: do you have to sign up before you see anyone?',
+              'Honesty: does the site promise women or "girls waiting"? A random queue cannot promise that.',
+              'Device: does it need an app, or does it work in the browser?',
             ],
           },
           {
-            title: 'Tips for better video chat matches',
+            title: 'How Parvah answers the checklist',
+            table: {
+              headers: ['Check', 'Parvah'],
+              rows: [
+                ['Age rule', '18+ only, confirm before matching.'],
+                ['Reporting', 'Report user and Next match are available during a matched chat.'],
+                ['Privacy', 'No recording or archiving of chats; peer-to-peer video when the network allows.'],
+                ['Account', 'No account.'],
+                ['Honesty', 'Random matching, no gender guarantee.'],
+                ['Device', 'Browser only, no app.'],
+              ],
+            },
+          },
+          {
+            title: 'Test any alternative in five minutes',
             paragraphs: [
-              'Small setup changes make a big difference in how long people stay:',
+              'Open it on Wi-Fi. Look for the age rule before allowing the camera, then check whether a Report button is available during a matched chat. Allow only camera and microphone. Press Next match five times to see how big the pool is. Leave any chat that asks you to move to another app.',
             ],
-            bullets: [
-              'Lighting: Face a lamp or ring light. Avoid having a bright window behind you — it silhouettes your face.',
-              'Camera angle: Position the camera at eye level. Looking down at the camera is unflattering.',
-              'Background: A clean, neutral background works best. Cluttered rooms can be distracting.',
-              'Audio: Use headphones if possible. It reduces echo and makes conversation clearer.',
-              'Eye contact: Look at the camera, not yourself on the screen. It feels more natural to the other person.',
+          },
+          {
+            title: 'Using Parvah from the USA, UK, Canada or India',
+            paragraphs: [
+              'It works in any modern browser. Laws about adult content and age checks differ by country and region, so check your local rules.',
             ],
           },
           {
             title: 'OmeTV alternative',
             paragraphs: [
-              'OmeTV adult alternative: People who used OmeTV for adult chats usually want the same basics: instant matching, no account, and a quick way to skip. Parvah is a browser-based 18+ video chat with no registration and no app. You confirm you are 18 or older, allow your camera, and get matched with another adult. Use Next to skip and Report if someone breaks the rules. OmeTV and Parvah are separate services with different rules, so check each service\'s own terms, age checks and safety tools before you choose. Parvah does not guarantee who you will match with, because matching is random.',
+              'OmeTV adult alternative: People who used OmeTV for adult chats usually want the same basics: no account and a quick way to switch matches. You are matched as soon as another adult is online. Matching is faster at busy times. Parvah is a browser-based 18+ video chat with no registration and no app. Use Next match to switch, Stop or End session to leave, and Report user during a matched chat if someone breaks the rules. The Messages panel supports text, and Mute/Unmute and Camera off/on controls are available during a matched chat. OmeTV and Parvah are separate services with different rules, so check each service\'s own terms, age checks and safety tools before you choose. Parvah does not guarantee who you will match with, because matching is random.',
             ],
           },
           {
@@ -161,7 +137,7 @@ export default function OmegleAlternativePage() {
           },
           {
             title: 'Last reviewed',
-            paragraphs: ['21 December 2026'],
+            paragraphs: ['27 December 2026'],
           },
         ]}
         faqs={faqs}

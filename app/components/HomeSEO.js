@@ -24,7 +24,7 @@ export default function HomeSEO() {
             </Link>
           </nav>
           <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
-            Instant 1-on-1 webcam conversations with no account wall. Confirm you are 18+, allow camera, and start matching with adults worldwide. Skip anytime.
+            No account wall: confirm you are 18+, allow camera, and join the random 1-on-1 queue. You are matched as soon as another adult is online. Matching is faster at busy times.
           </p>
           <div className="flex flex-wrap justify-center sm:justify-start gap-x-5 gap-y-2 pt-1 text-sm font-semibold text-teal-800">
             <Link href="/random-video-chat" className="hover:underline">
@@ -51,7 +51,7 @@ export default function HomeSEO() {
             <p className="text-sm text-slate-600 leading-relaxed">
               Random video chat means you are matched with a new person, live, without a profile or a friend request.
               On Parvah it is free: confirm you are 18+, allow the camera, and start. There is no credit pack and no
-              email wall. If the chat is not a fit, Next finds someone else.
+              email wall. If the chat is not a fit, Next match finds someone else.
             </p>
             <p className="text-sm text-slate-600 leading-relaxed">
               Since Omegle shut down in 2023, people are looking for browser-based alternatives that work without app downloads. Parvah uses WebRTC peer-to-peer technology to route video directly between browsers when networks allow it, giving you lower latency and better privacy.
@@ -73,9 +73,9 @@ export default function HomeSEO() {
           <article className="space-y-3">
             <h2 className="text-2xl font-bold text-slate-900">18+ adult video chat</h2>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Read the rules on{' '}
+              Parvah&apos;s adult video chat is the same random 1-on-1 queue, restricted to adults who confirm they are 18 or older. Conversations can be friendly or flirty, but only while both people are comfortable. During a matched chat, either person can press Next match or use Report user. Matching is random, so nobody can promise a particular kind of chat. Read the full rules on{' '}
               <Link href="/adult-video-chat" className="font-semibold text-teal-800 hover:underline">
-                adult video chat
+                adult video chat page
               </Link>{' '}
               and the{' '}
               <Link href="/safety" className="font-semibold text-teal-800 hover:underline">
@@ -84,7 +84,22 @@ export default function HomeSEO() {
               .
             </p>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Consent is everything. Flirty chat is allowed when mutual, but harassment, demands, or pressure get you reported. Use Next immediately if a chat feels wrong — you do not owe anyone an explanation.
+              During a matched chat, the Messages panel supports text; Mute/Unmute and Camera off/on are available. Use Stop or End session to leave, and Report user is available while matched.
+            </p>
+          </article>
+
+          <article className="space-y-3">
+            <h2 className="text-2xl font-bold text-slate-900">Omegle and OmeTV alternative</h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Omegle shut down in November 2023, and many of its users moved to alternatives such as OmeTV. Parvah is a browser-only option: no app, no account, random 1-on-1 matching for adults, a Next match button and a Report user button during a matched chat. Before you pick any alternative, the{' '}
+              <Link href="/omegle-alternative" className="font-semibold text-teal-800 hover:underline">
+                Omegle alternative page
+              </Link>{' '}
+              lists what to check, and the{' '}
+              <Link href="/blog/ometv-nsfw-alternative" className="font-semibold text-teal-800 hover:underline">
+                OmeTV NSFW alternative guide
+              </Link>{' '}
+              covers the adults-only version of that choice.
             </p>
           </article>
 
@@ -125,7 +140,7 @@ export default function HomeSEO() {
           </article>
 
           <div className="pt-4 border-t border-teal-900/10">
-            <p className="text-xs text-slate-500">Last reviewed: November 28, 2026</p>
+            <p className="text-xs text-slate-500">Last reviewed: 27 December 2026</p>
           </div>
         </div>
 
@@ -137,8 +152,8 @@ export default function HomeSEO() {
           <ul className="space-y-7">
             {[
               {
-                title: 'Instant stranger matching',
-                desc: 'Join the queue and get paired with another available adult in seconds for live 1-on-1 video.',
+                title: 'Random stranger matching',
+                desc: 'You are matched as soon as another adult is online. Matching is faster at busy times.',
               },
               {
                 title: 'No signup friction',
@@ -146,7 +161,7 @@ export default function HomeSEO() {
               },
               {
                 title: 'Privacy + safety tools',
-                desc: 'Peer-to-peer WebRTC, report and skip controls, and clear community rules for adults.',
+                desc: 'Peer-to-peer WebRTC, Next match, Stop, End session and Report user controls, and clear community rules for adults.',
               },
             ].map((item, i) => (
               <li key={item.title} className="grid gap-2 sm:grid-cols-[3rem_1fr] sm:gap-6">

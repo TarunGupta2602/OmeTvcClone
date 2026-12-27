@@ -13,6 +13,7 @@ export default function SeoLandingPage({
   sections = [],
   faqs,
   relatedLinks,
+  showKeyFacts = true,
   howToSteps = DEFAULT_STEPS,
   popularSearches,
   comparison,
@@ -63,31 +64,35 @@ export default function SeoLandingPage({
         </div>
       </section>
 
-      <section className="py-12 px-4 sm:px-6 max-w-3xl mx-auto border-b border-teal-900/10">
-        <DirectAnswer heading="Key facts" compact />
-      </section>
+      {showKeyFacts && (
+        <section className="py-12 px-4 sm:px-6 max-w-3xl mx-auto border-b border-teal-900/10">
+          <DirectAnswer heading="Key facts" compact />
+        </section>
+      )}
 
-      <section className="py-14 px-4 sm:px-6 max-w-3xl mx-auto space-y-10">
-        <div className="space-y-2">
-          <h2 className="text-2xl font-bold text-slate-900">Why people choose this chat</h2>
-          <p className="text-sm text-slate-600">
-            Free matching, no signup, peer-to-peer video when possible, skip anytime.
-          </p>
-        </div>
-        <ul className="space-y-8">
-          {highlights.map((item, i) => (
-            <li key={item.title} className="grid gap-2 sm:grid-cols-[3rem_1fr] sm:gap-6">
-              <span className="font-[family-name:var(--font-source-serif)] text-2xl text-teal-800/70">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <div>
-                <h3 className="text-base font-bold text-slate-900 mb-1">{item.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {highlights?.length > 0 && (
+        <section className="py-14 px-4 sm:px-6 max-w-3xl mx-auto space-y-10">
+          <div className="space-y-2">
+            <h2 className="text-2xl font-bold text-slate-900">Why people choose this chat</h2>
+            <p className="text-sm text-slate-600">
+              Free matching, no signup, peer-to-peer video when possible, skip anytime.
+            </p>
+          </div>
+          <ul className="space-y-8">
+            {highlights.map((item, i) => (
+              <li key={item.title} className="grid gap-2 sm:grid-cols-[3rem_1fr] sm:gap-6">
+                <span className="font-[family-name:var(--font-source-serif)] text-2xl text-teal-800/70">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 className="text-base font-bold text-slate-900 mb-1">{item.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {comparison && (
         <section className="py-12 px-4 sm:px-6 max-w-3xl mx-auto space-y-6 border-t border-teal-900/10">
@@ -157,11 +162,48 @@ export default function SeoLandingPage({
           className="py-12 px-4 sm:px-6 max-w-3xl mx-auto space-y-4 border-t border-teal-900/10"
         >
           <h2 className="text-2xl font-bold text-slate-900">{section.title}</h2>
-          {section.paragraphs.map((p) => (
+          {section.paragraphs?.map((p) => (
             <p key={p.slice(0, 48)} className="text-sm text-slate-600 leading-relaxed">
               {p}
             </p>
           ))}
+          {section.steps?.length > 0 && (
+            <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-600">
+              {section.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          )}
+          {section.table && (
+            <div className="overflow-x-auto rounded-xl border border-teal-900/10 bg-white/70">
+              <table className="w-full min-w-[28rem] text-left text-sm">
+                <caption className="sr-only">{section.title}</caption>
+                <thead className="bg-teal-900/5 text-slate-900">
+                  <tr>
+                    {section.table.headers.map((header) => (
+                      <th key={header} scope="col" className="px-4 py-3 font-bold">
+                        {header}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row) => (
+                    <tr key={row[0]} className="border-t border-teal-900/10">
+                      {row.map((cell, index) => (
+                        <td
+                          key={`${row[0]}-${index}`}
+                          className={`px-4 py-3 leading-relaxed ${index === 0 ? 'font-semibold text-slate-900' : 'text-slate-600'}`}
+                        >
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
           {section.bullets?.length > 0 && (
             <ul className="list-disc pl-5 space-y-2 text-sm text-slate-600">
               {section.bullets.map((b) => (

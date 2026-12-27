@@ -28,7 +28,6 @@ export const BLOG_REDIRECT_SLUGS = new Set([
   'adult-webcam-chat-free-no-signup',
   'talk-to-strangers-18-plus-video',
   'nsfw-video-chat-with-strangers-18-plus',
-  'ometv-nsfw-alternative',
   'omegle-alternative-india',
   'best-ometv-alternative-free-browser',
   'what-replaced-omegle-in-2026',

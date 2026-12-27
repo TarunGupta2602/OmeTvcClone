@@ -556,7 +556,7 @@ export const gscBlogPostsMap = {
     excerpt:
       'Need an OmeTV NSFW alternative or an OmeTV alternative that feels more adult? Compare the app with free 18+ browser video chat and start on Parvah with no download.',
     date: '2026-09-28',
-    dateModified: '2026-09-28',
+    dateModified: '2026-12-27',
     category: 'Comparison',
     author: 'Parvah Team',
     readTime: '10 min read',
@@ -629,7 +629,7 @@ export const gscBlogPostsMap = {
 
       <h2>OmeTV alternative girls, without the lie</h2>
       <p>Women use random video chat. So do men. So do people who will leave in two seconds. A page can help you show up well — light on your face, a normal greeting, patience with Next — and still refuse to pretend the queue is filtered. For the girls-intent landing, use <a href="/chat-with-girls">chat with girls</a> and keep that same expectation.</p>
-      <p>If the chat does turn mutual and flirty, <a href="/adult-video-chat">hot video chat</a> and <a href="/flirty-video-chat">how to flirt on random video chat</a> are the next reads. Consent stays the rule on every one of them.</p>
+      <p>If the chat does turn mutual and flirty, <a href="/adult-video-chat">adult video chat</a> and <a href="/flirty-video-chat">how to flirt on random video chat</a> are the next reads. Consent stays the rule on every one of them.</p>
 
       <h2>Problems people hit when they switch off the app</h2>
       <ul>

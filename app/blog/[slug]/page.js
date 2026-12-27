@@ -109,10 +109,22 @@ export default async function BlogPostPage({ params }) {
   if (!raw) notFound();
 
   const post = enrichPost(slug, raw);
-  const related = getRelatedPosts(slug, post.category, blogPostsMap, 3, EXCLUDED_BLOG_SLUGS).map(
+  const ometvGuides = [
+    'ometv-vs-omegle-vs-parvah-comparison',
+    'best-omegle-alternatives-2026',
+  ];
+  const relatedPairs = slug === 'ometv-nsfw-alternative'
+    ? ometvGuides.map((guideSlug) => [guideSlug, blogPostsMap[guideSlug]])
+    : getRelatedPosts(slug, post.category, blogPostsMap, 3, EXCLUDED_BLOG_SLUGS);
+  const related = relatedPairs.map(
     ([s, p]) => enrichPost(s, p)
   );
-  const { prev, next } = getAdjacentPosts(slug, blogPostsList, EXCLUDED_BLOG_SLUGS);
+  const { prev, next } = slug === 'ometv-nsfw-alternative'
+    ? {
+        prev: { slug: ometvGuides[0], ...blogPostsMap[ometvGuides[0]] },
+        next: { slug: ometvGuides[1], ...blogPostsMap[ometvGuides[1]] },
+      }
+    : getAdjacentPosts(slug, blogPostsList, EXCLUDED_BLOG_SLUGS);
   const jsonLd = buildBlogJsonLd(post);
   const categoryStyle = CATEGORY_STYLES[post.category] || 'bg-slate-100 text-slate-700 ring-slate-200';
 

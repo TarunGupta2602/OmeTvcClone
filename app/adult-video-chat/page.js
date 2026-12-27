@@ -30,27 +30,27 @@ export const metadata = {
 const faqs = [
   {
     q: 'Do I need an account?',
-    a: 'No. Confirm you are 18+, allow camera access, and click Start Matching. No email or account needed.',
+    a: 'No account or email is needed.',
   },
   {
     q: 'Is it free?',
-    a: 'Yes. No credits, subscriptions, or signup. Confirm you are 18+, allow your camera, and start matching.',
+    a: 'Yes.',
   },
   {
     q: 'Can I choose to talk only to women or men?',
-    a: 'No. Matching is random. Press Next until you find a conversation you like.',
+    a: 'No. Matching is random; press Next match to switch.',
   },
   {
-    q: 'Does it work on my phone?',
-    a: 'Yes, in any modern mobile browser. Allow camera and microphone permissions when prompted.',
-  },
-  {
-    q: 'What should I do if someone is rude or makes me uncomfortable?',
-    a: 'Press Next, then use Report. You do not owe anyone an explanation.',
+    q: 'What if someone threatens me or asks for money?',
+    a: 'Stop talking. Do not pay or send anything. Save messages or links, use Report user during a matched chat, and report it to your local cybercrime authority.',
   },
   {
     q: 'Are my chats recorded?',
-    a: 'No. Parvah does not record or store your video chats. Video uses peer-to-peer WebRTC when networks allow it.',
+    a: 'No. Parvah does not record or store video chats.',
+  },
+  {
+    q: 'Is adult video chat legal where I live?',
+    a: 'Laws about adult content differ by country and region. Parvah is for adults 18 and older, and you are responsible for following the laws where you live.',
   },
 ];
 
@@ -76,8 +76,8 @@ export default function AdultVideoChatPage() {
         description={description}
         highlights={[
           {
-            title: 'Meet new adults instantly',
-            desc: 'Live 1-on-1 webcam matching with people looking for conversation, flirt, late-night company, or chemistry.',
+            title: 'Random adult matching',
+            desc: 'You are matched as soon as another adult is online. Matching is faster at busy times.',
           },
           {
             title: 'No signup wall',
@@ -89,7 +89,7 @@ export default function AdultVideoChatPage() {
           },
           {
             title: 'You must confirm you are 18 or older',
-            desc: 'Age confirmation before chat. Under-18 users are prohibited. Report tools are built in.',
+            desc: 'Age confirmation before chat. Under-18 users are prohibited. Report user is available during a matched chat.',
           },
           {
             title: 'Free & unlimited matching',
@@ -100,8 +100,9 @@ export default function AdultVideoChatPage() {
           {
             title: 'How adult video chat works on Parvah',
             paragraphs: [
-              'Parvah\'s adult video chat connects you 1-on-1 with another adult who is online right now. There is no account to create and nothing to download. You confirm you are 18 or older, allow your camera, and the matcher pairs you with someone. If the conversation is not for you, press Next and you are matched with a new person.',
+              'Parvah\'s adult video chat is a free, random 1-on-1 queue for adults who confirm they are 18 or older. There is no account to create and nothing to download. You are matched as soon as another adult is online. Matching is faster at busy times.',
               'This page explains how adult video chat on Parvah works, what is and is not allowed, and how to stay safe.',
+              'During a matched chat, the Messages panel supports text. Mute/Unmute and Camera off/on are available, along with Next match, Stop, and End session. Report user is available only while matched.',
             ],
             links: [
               { href: '/', label: 'Start free video chat' },
@@ -111,7 +112,7 @@ export default function AdultVideoChatPage() {
           {
             title: 'Adult video chat with no registration',
             paragraphs: [
-              'Parvah does not ask you to register. There is no account, email or password to create, and nothing to download. Open the site in your browser, confirm that you are 18 or older, allow your camera and microphone, and the matcher pairs you with another adult who is online. Matching is random, so you cannot choose who you meet. You can leave any chat with Next, and report anyone who breaks the rules.',
+              'Parvah does not ask you to register. There is no account, email or password to create, and nothing to download. Open the site in your browser, confirm that you are 18 or older, and allow your camera and microphone. Matching is random, so you cannot choose who you meet. Use Next match to switch, Stop or End session to leave, and Report user during a matched chat if someone breaks the rules.',
             ],
           },
           {
@@ -124,24 +125,42 @@ export default function AdultVideoChatPage() {
             title: 'Rules that apply to everyone',
             paragraphs: [
               'You must be 18 or older. Anyone under 18 is not allowed to use Parvah.',
-              'Consent comes first. If someone is uncomfortable, stop and press Next.',
+              'Consent comes first. If someone is uncomfortable, stop and press Next match.',
               'No harassment, threats, hate speech, or pressure.',
               'No recording or sharing another person\'s video or screenshots without their permission.',
               'No illegal content of any kind.',
-              'Anyone who breaks these rules can be reported and blocked.',
+              'Report user is available during a matched chat for rule-breaking behavior.',
             ],
           },
           {
-            title: 'Safety and privacy tips',
+            title: 'A simple consent check',
             paragraphs: [
-              'Do not share your phone number, address, workplace, or bank or payment details.',
-              'Be careful with anyone who asks you to move to another app or send money.',
-              'Use a neutral background and keep personal documents out of the camera view.',
-              'If a chat makes you uncomfortable, leave immediately and use Report.',
-              'Parvah does not record or store your video chats.',
+              'Consent is not a one-time question. Start neutral and friendly. Ask once, lightly: "Are you here to chat, flirt, or just see who is on?" Match their level, and if the answer is vague, keep it at a normal conversation. Hesitation, silence or looking away means slow down or press Next match. A no ends the topic, with no second ask.',
             ],
-            links: [
-              { href: '/safety', label: 'Safety guidelines' },
+          },
+          {
+            title: 'Scam and pressure patterns on adult chat',
+            bullets: [
+              'Someone asks you to move to another app straight away.',
+              'Someone asks for money, gift cards, crypto or a "verification fee".',
+              'Someone says they recorded you or will share your video unless you pay.',
+              'Someone sends a link to "verify your age".',
+              'Someone seems under 18: leave at once and report.',
+            ],
+          },
+          {
+            title: 'If someone threatens you or asks for money',
+            paragraphs: [
+              'Stop talking. Do not pay and do not send anything. These threats are usually a bluff. Save the messages or links, use Report user while matched, and report it to your local cybercrime authority (in India, cybercrime.gov.in).',
+            ],
+          },
+          {
+            title: 'Privacy habits',
+            bullets: [
+              'Use a neutral background and keep documents, mail and screens out of view.',
+              'Do not share your phone number, address, workplace or social accounts early.',
+              'Never record, screenshot or share another person\'s video.',
+              'Check your camera and microphone permissions after you leave.',
             ],
           },
           {
@@ -159,7 +178,7 @@ export default function AdultVideoChatPage() {
           },
           {
             title: 'Last reviewed',
-            paragraphs: ['21 December 2026'],
+            paragraphs: ['27 December 2026'],
           },
         ]}
         faqs={faqs}

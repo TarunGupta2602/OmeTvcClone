@@ -5,7 +5,7 @@ import { IconCamera } from './ChatIcons';
 import InviteShare from './InviteShare';
 
 function formatOnlineCount(count) {
-  if (typeof count !== 'number' || count < 1) return null;
+  if (typeof count !== 'number' || count < 5) return null;
   return count.toLocaleString();
 }
 
@@ -42,8 +42,8 @@ export default function ChatLobby({ isConnected, onlineCount, waitingCount = 0, 
         </nav>
 
         <p className="chat-lobby-sub chat-lobby-sub-desktop">
-          Free 1-on-1 webcam chat — no signup. Meet someone new in seconds for talk, flirt, or real
-          connection. Adults 18+ only.
+          Free 1-on-1 webcam chat — no signup. You are matched as soon as another adult is online.
+          Matching is faster at busy times. Adults 18+ only.
         </p>
         <p className="chat-lobby-sub chat-lobby-sub-mobile">
           Free random video chat. Tap start — no signup, 18+ only.
@@ -51,7 +51,8 @@ export default function ChatLobby({ isConnected, onlineCount, waitingCount = 0, 
 
         {waitingCount > 0 && (
           <p className="chat-lobby-queue">
-            {waitingCount === 1 ? '1 person is waiting' : `${waitingCount} people are waiting`} — start now and you match instantly.
+            {waitingCount === 1 ? '1 person is waiting' : `${waitingCount} people are waiting`} —
+            you are matched as soon as another adult is online. Matching is faster at busy times.
           </p>
         )}
 

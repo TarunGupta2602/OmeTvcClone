@@ -76,6 +76,22 @@ check('Redirected blog posts are excluded from public listings', () => {
   }
 });
 
+check('OmeTV NSFW guide remains indexable without a redirect', () => {
+  const config = readFileSync(join(root, 'next.config.mjs'), 'utf8');
+  const slug = 'ometv-nsfw-alternative';
+  const post = blogPostsList.find((item) => item.slug === slug);
+  assert.ok(post, 'OmeTV NSFW guide is missing from the blog index');
+  assert.ok(blogPostsIndexableList.some((item) => item.slug === slug));
+  assert.equal(BLOG_REDIRECT_SLUGS.has(slug), false);
+  assert.doesNotMatch(config, /source:\s*['"]\/blog\/ometv-nsfw-alternative['"]/);
+
+  const content = readFileSync(join(root, 'data/blogPostsGsc.js'), 'utf8');
+  const entry = content.slice(content.indexOf("  'ometv-nsfw-alternative':"));
+  const nextEntry = entry.indexOf("\n  '", 4);
+  const body = nextEntry < 0 ? entry : entry.slice(0, nextEntry);
+  assert.doesNotMatch(body, /\[\]\([^)]*\)/);
+});
+
 check('Noindex categories are excluded from sitemap and metadata', () => {
   const sitemap = readFileSync(join(root, 'app/sitemap.js'), 'utf8');
   const category = readFileSync(join(root, 'app/blog/category/[category]/page.js'), 'utf8');
@@ -191,9 +207,17 @@ check('Homepage OG is generated; landings keep static JPEG', () => {
 
 check('HomeSEO sends OmeTV and Omegle searches to the canonical alternative page', () => {
   const src = readFileSync(join(root, 'app/components/HomeSEO.js'), 'utf8');
-  assert.match(src, /Omegle &amp; OmeTV alternatives/);
+  assert.match(src, /Omegle and OmeTV alternative/);
   assert.match(src, /href="\/omegle-alternative"/);
+  assert.match(src, /href="\/blog\/ometv-nsfw-alternative"/);
   assert.doesNotMatch(src, /\/ometv-alternative/);
+});
+
+check('Report user is available only in matched chats and online count is thresholded', () => {
+  const controls = readFileSync(join(root, 'app/components/chat/ChatControlBar.js'), 'utf8');
+  const lobby = readFileSync(join(root, 'app/components/chat/ChatLobby.js'), 'utf8');
+  assert.match(controls, /inRoom && peerId && \([\s\S]*?label="Report user"/);
+  assert.match(lobby, /count\s*<\s*5/);
 });
 
 check('Lobby has invite share loop', () => {

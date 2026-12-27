@@ -22,7 +22,7 @@ export const metadata = {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Free random video chat online — instant matching',
+        alt: 'Free random video chat online',
       },
     ],
     locale: 'en_US',
@@ -51,7 +51,7 @@ const faqs = [
   },
   {
     q: 'Is random video chat safe?',
-    a: 'Stay safe by never sharing personal details, using Report for violations, and clicking Next to skip uncomfortable chats. Users must be 18+.',
+    a: 'Stay safe by never sharing personal details, using Report user during a matched chat for violations, and clicking Next match to switch from uncomfortable chats. Users must be 18+.',
   },
   {
     q: 'Can I use random video chat on mobile?',
@@ -109,8 +109,8 @@ export default function RandomVideoChatPage() {
           {
             title: 'How free random video chat works',
             paragraphs: [
-              'Open the site, confirm you are 18+, allow camera access, and click Start Matching. You are paired with another available adult for a live 1-on-1 session. Click Next anytime to meet someone new.',
-              'Unlike app-only platforms, this random video chat runs in the browser — useful on a laptop or phone without another download.',
+              'Open the site, confirm you are 18+, allow camera access, and click Start Matching. You are matched as soon as another adult is online. Matching is faster at busy times. Click Next match to switch to someone new.',
+              'During a matched chat, the Messages panel supports text; Mute/Unmute and Camera off/on control audio and video. Use Stop or End session to leave, and Report user is available while matched. Unlike app-only platforms, this random video chat runs in the browser — useful on a laptop or phone without another download.',
             ],
             links: [
               { href: '/omegle-alternative', label: 'Omegle alternative' },
@@ -134,8 +134,8 @@ export default function RandomVideoChatPage() {
           {
             title: 'Meeting people online safely',
             paragraphs: [
-              'Meeting people online requires basic safety awareness. Random video chat platforms have built-in tools like skip and report buttons, but your own behavior matters most. Never share personal information such as your full name, address, phone number, workplace, or financial details. Be cautious about anyone who asks you to move to another app or send money — these are common scam patterns.',
-              'Your physical environment also matters. Use a neutral background and keep personal documents, valuables, or identifying information out of the camera view. If a conversation makes you uncomfortable, use Next immediately without explanation. The platform is designed for adults 18+, and respecting these boundaries helps create a safer environment for everyone.',
+              'Meeting people online requires basic safety awareness. During a matched chat, Parvah provides Next match and Report user controls, but your own behavior matters most. Never share personal information such as your full name, address, phone number, workplace, or financial details. Be cautious about anyone who asks you to move to another app or send money — these are common scam patterns.',
+              'Your physical environment also matters. Use a neutral background and keep personal documents, valuables, or identifying information out of the camera view. If a conversation makes you uncomfortable, use Next match immediately without explanation. The platform is designed for adults 18+, and respecting these boundaries helps create a safer environment for everyone.',
             ],
           },
           {
@@ -147,8 +147,8 @@ export default function RandomVideoChatPage() {
             bullets: [
               'Say hello in the first second',
               'Avoid demanding socials or photos',
-              'Use Next freely if the vibe is off',
-              'Report harassment immediately',
+              'Use Next match freely if the vibe is off',
+              'Use Report user during a matched chat to report harassment',
             ],
             links: [
               { href: '/safety', label: 'Safety guidelines' },

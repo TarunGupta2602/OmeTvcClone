@@ -4,7 +4,7 @@ import { SITE_URL, SITE_NAME } from '../../lib/constants';
 
 const title = 'Video Chat, No Registration — Free in Your Browser | Parvah';
 const description =
-  'Video chat with no registration, no account and no app. Open your browser, confirm you are 18+, and start a free 1-on-1 chat in seconds.';
+  'Video chat with no registration, no account and no app. Open your browser and confirm you are 18+. You are matched as soon as another adult is online. Matching is faster at busy times.';
 
 export const metadata = {
   title: { absolute: title },
@@ -38,7 +38,7 @@ const faqs = [
   },
   {
     q: 'Is free video chat with no registration safe?',
-    a: 'No signup reduces account data, but you still protect yourself: avoid showing IDs, addresses, or workplace details, and use Report or Next when needed.',
+    a: 'No signup reduces account data, but you still protect yourself: avoid showing IDs, addresses, or workplace details, and use Report user during a matched chat or Next match when needed.',
   },
   {
     q: 'Why avoid signup for stranger chat?',
@@ -76,9 +76,9 @@ export default function NoSignupVideoChatPage() {
         description={description}
         highlights={[
           { title: 'Zero Forms', desc: 'No email verification loops before your first match.' },
-          { title: 'Instant Lobby', desc: 'Age gate, permissions, Start Match — that is the whole onboarding.' },
+          { title: 'Simple Lobby', desc: 'Age confirmation, permissions, Start Match — that is the whole onboarding.' },
           { title: 'No account profile', desc: 'No email address, username, or password is needed to start basic matching.' },
-          { title: 'Same Safety Tools', desc: 'Skip and report still work even without a username.' },
+          { title: 'Same Safety Tools', desc: 'Next match is available to switch; Report user appears during a matched chat.' },
           { title: 'Works Everywhere', desc: 'Desktop and mobile browsers — no app store account required either.' },
           { title: 'Free Access', desc: 'Chat without buying credits to unlock strangers.' },
         ]}
@@ -114,7 +114,7 @@ export default function NoSignupVideoChatPage() {
             title: 'Practical anonymity tips',
             paragraphs: [
               'A camera can reveal identifying details even without a profile. Use a neutral background and keep documents, workplace or school identifiers, and your address out of view. Do not share your full name, phone number, schedule, payment information, passwords, or one-time codes.',
-              'Be wary of requests to move to another app or send money. Press Next if uncomfortable and Report rule-breaking behavior. Do not record or share another person’s video.',
+              'Be wary of requests to move to another app or send money. Press Next match if uncomfortable and use Report user during a matched chat for rule-breaking behavior. Do not record or share another person’s video.',
             ],
             links: [{ href: '/safety', label: 'Safety guidelines' }],
           },
@@ -123,6 +123,7 @@ export default function NoSignupVideoChatPage() {
             paragraphs: [
               'Use a current WebRTC-capable browser such as Chrome, Safari, Firefox, or Edge, plus a working camera, microphone, and stable connection. On mobile, use the regular browser if an in-app browser does not show camera controls.',
               'Allow Parvah to use your camera and microphone when prompted. If you previously blocked access, change it in the browser’s site settings before trying again.',
+              'During a matched chat, use the Messages panel to type, Mute/Unmute and Camera off/on to control audio and video, Next match to switch, and Stop or End session to leave.',
             ],
           },
           {

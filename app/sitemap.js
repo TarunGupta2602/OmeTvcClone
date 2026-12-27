@@ -3,12 +3,12 @@ import { blogPostsIndexableList, blogPostsMap } from '../data/blogPosts';
 
 const staticRoutes = [
   { path: '', lastModified: '2026-12-27' },
-  { path: '/random-video-chat', lastModified: '2026-12-24' },
-  { path: '/adult-video-chat', lastModified: '2026-12-21' },
-  { path: '/omegle-alternative', lastModified: '2026-12-21' },
-  { path: '/no-signup-video-chat', lastModified: '2026-12-21' },
-  { path: '/flirty-video-chat', lastModified: '2026-11-28' },
-  { path: '/chat-with-girls', lastModified: '2026-11-28' },
+  { path: '/random-video-chat', lastModified: '2026-12-27' },
+  { path: '/adult-video-chat', lastModified: '2026-12-27' },
+  { path: '/omegle-alternative', lastModified: '2026-12-27' },
+  { path: '/no-signup-video-chat', lastModified: '2026-12-27' },
+  { path: '/flirty-video-chat', lastModified: '2026-12-27' },
+  { path: '/chat-with-girls', lastModified: '2026-12-27' },
   { path: '/nsfw-omegle', lastModified: '2026-12-24' },
   { path: '/about', lastModified: '2026-09-01' },
   { path: '/safety', lastModified: '2026-11-26' },

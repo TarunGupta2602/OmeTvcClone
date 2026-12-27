@@ -169,7 +169,6 @@ const nextConfig = {
         ['/blog/adult-webcam-chat-free-no-signup', '/adult-video-chat'],
         ['/blog/talk-to-strangers-18-plus-video', '/adult-video-chat'],
         ['/blog/nsfw-video-chat-with-strangers-18-plus', '/adult-video-chat'],
-        ['/blog/ometv-nsfw-alternative', '/omegle-alternative'],
         ['/blog/omegle-alternative-india', '/omegle-alternative'],
         ['/blog/best-ometv-alternative-free-browser', '/omegle-alternative'],
         ['/blog/what-replaced-omegle-in-2026', '/blog/best-omegle-alternatives-2026'],
