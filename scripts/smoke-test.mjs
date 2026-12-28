@@ -17,6 +17,7 @@ const {
   BLOG_NOINDEX_SLUGS,
   BLOG_REDIRECT_SLUGS,
   blogPostsIndexableList,
+  blogPostsMap,
   blogPostsList,
 } = await import(pathToFileURL(join(root, 'data/blogPosts.js')).href);
 const { BLOG_CATEGORIES } = await import(pathToFileURL(join(root, 'lib/blogCategories.js')).href);
@@ -74,6 +75,23 @@ check('Redirected blog posts are excluded from public listings', () => {
     assert.equal(listedSlugs.has(slug), false, `${slug} remains in the blog list`);
     assert.equal(indexableSlugs.has(slug), false, `${slug} remains indexable`);
   }
+});
+
+check('Language-practice canonical slug is retained', () => {
+  const keptSlug = 'random-video-chat-for-language-practice';
+  const redirectSlug = 'language-practice-video-chat';
+  const config = readFileSync(join(root, 'next.config.mjs'), 'utf8');
+
+  assert.ok(blogPostsMap[keptSlug], 'Canonical language-practice post is missing');
+  assert.ok(blogPostsIndexableList.some((post) => post.slug === keptSlug));
+  assert.equal(blogPostsMap[redirectSlug], undefined);
+  assert.equal(BLOG_REDIRECT_SLUGS.has(redirectSlug), true);
+  assert.equal(BLOG_REDIRECT_SLUGS.has(keptSlug), false);
+  assert.match(
+    config,
+    /\['\/blog\/language-practice-video-chat', '\/blog\/random-video-chat-for-language-practice'\]/
+  );
+  assert.doesNotMatch(config, /\['\/blog\/random-video-chat-for-language-practice',/);
 });
 
 check('OmeTV NSFW guide remains indexable without a redirect', () => {

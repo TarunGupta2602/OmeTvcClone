@@ -242,7 +242,7 @@ export const extraBlogPostsMap = {
         <li>Prefer HTTPS browser apps over cracked mobile APKs</li>
       </ul>
       <h2>Anonymous Does Not Mean Consequence-Free</h2>
-      <p>Harassment, illegal requests, and threats remain reportable. Anonymity is not a license to harm others. Parvah’s age gate and report button exist so the community can stay adult and accountable without forcing a social network identity on everyone.</p>
+      <p>Harassment, illegal requests, and threats remain reportable. Anonymity is not a license to harm others. Parvah asks users to confirm they are 18 or older, and its report button helps address rule violations without forcing a social network identity on everyone.</p>
       <h2>Conclusion</h2>
       <p>Choose platforms that minimize accounts and avoid storing video, then behave as if recording is always possible. That combination — technical privacy plus personal caution — is what “safer anonymous video chat” actually looks like in 2026.</p>
     `,
@@ -391,6 +391,7 @@ export const extraBlogPostsList = [
       'Practical tips for flirty video chat with strangers — openers, reading consent, escalating politely, and knowing when to hit Next on Parvah.',
     date: '2026-08-15',
     category: 'Tips',
+    tags: ['flirty chat'],
     readTime: '8 min read',
     featured: false,
   },

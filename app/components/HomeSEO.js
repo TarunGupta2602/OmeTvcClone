@@ -103,6 +103,27 @@ export default function HomeSEO() {
             </p>
           </article>
 
+          <article className="space-y-3">
+            <h2 id="home-guides-heading" className="text-2xl font-bold text-slate-900">Guides</h2>
+            <ul className="grid gap-2 text-sm sm:grid-cols-2">
+              {[
+                ['how-to-report-inappropriate-users', 'How to Report Inappropriate Users on Video Chat'],
+                ['how-to-stay-safe-on-video-chat-platforms', 'How to Stay Safe on Video Chat Platforms: Essential Tips'],
+                ['is-random-video-chat-safe-2026', 'Is Random Video Chat Safe in 2026?'],
+                ['privacy-guide-random-video-chat', 'Privacy Guide for Random Video Chat'],
+                ['fix-webcam-not-working-video-chat', 'Webcam Not Working on Video Chat? Fix It in 5 Minutes'],
+                ['webrtc-connection-failed-troubleshooting', 'WebRTC Connection Failed: Troubleshooting Guide'],
+                ['browser-camera-permission-guide', 'Browser Camera Permission Guide for Video Chat'],
+                ['how-to-use-parvah', 'How to Use Parvah: Free Random Video Chat (No Signup)'],
+              ].map(([slug, title]) => (
+                <li key={slug}>
+                  <Link href={`/blog/${slug}`} className="font-semibold text-teal-800 hover:underline">
+                    {title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </article>
 
           <article className="space-y-3">
             <h2 className="text-2xl font-bold text-slate-900">What to say in your first video chat</h2>

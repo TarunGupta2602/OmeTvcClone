@@ -14,7 +14,7 @@ export const blogFaqsMap = {
       a: 'Yes. Basic matching on Parvah is free in the browser. You do not buy credits to start.',
     },
   ],
-  'language-practice-video-chat': [
+  'random-video-chat-for-language-practice': [
     {
       q: 'Can I use video chat for language practice?',
       a: 'Yes. Tell the stranger your target language in the first sentence. If they do not want to practice, skip and try the next match.',
@@ -503,21 +503,6 @@ export const blogFaqsMap = {
     {
       q: 'Can I block someone from matching with me again?',
       a: 'Yes. Parvah\'s report and block flow prevents re-matching with the same user during your session through the block-peer signaling system.',
-    },
-  ],
-
-  'random-video-chat-for-language-practice': [
-    {
-      q: 'Can I use random video chat to learn a language?',
-      a: 'Yes. Parvah connects you with native speakers worldwide for free conversation practice. Mention you are learning their language, be patient, and use simple sentences. Skip politely if someone is not interested in language exchange.',
-    },
-    {
-      q: 'What is the best free way to practice speaking with natives?',
-      a: 'Random video chat platforms like Parvah offer free, unscripted conversation with strangers globally. Combine sessions with vocabulary apps and set a goal such as five minutes of target-language-only chat per match.',
-    },
-    {
-      q: 'Is language practice on random video chat safe?',
-      a: 'Stay safe by not sharing personal contact details, using Parvah\'s skip and report tools, and keeping conversations focused on language learning in public-facing topics rather than private information.',
     },
   ],
 

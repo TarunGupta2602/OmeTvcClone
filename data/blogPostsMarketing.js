@@ -244,6 +244,7 @@ export const marketingBlogPostsList = [
       'Tips for hot video chat and flirty video chat with strangers — how to open, how to escalate politely, and how to stay safe on free adult webcam chat.',
     date: '2026-08-16',
     category: 'Tips',
+    tags: ['flirty chat'],
     readTime: '8 min read',
     featured: false,
   },

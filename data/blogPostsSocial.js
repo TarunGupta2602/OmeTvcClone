@@ -54,7 +54,7 @@ export const socialBlogPostsMap = {
     `,
   },
 
-  'language-practice-video-chat': {
+  'random-video-chat-for-language-practice': {
     title: 'Language Practice Video Chat — Talk with Real People Free',
     seoTitle: 'Language Practice Video Chat — Free, No Signup',
     excerpt:
@@ -108,7 +108,6 @@ export const socialBlogPostsMap = {
       <p>Headphones matter more than a perfect accent. Echo and room noise make learners look like they are not listening.</p>
       <h2>What not to do</h2>
       <p>Do not share your full name, school, or social accounts to “continue the lesson.” Practice can stay on the call. Do not correct every word if you are the stronger speaker — ask if they want corrections. And do not stay with someone who turns a language chat into pressure or harassment. Next, then the report button if it crosses a line.</p>
-      <p>Older notes on the same idea: <a href="/blog/language-practice-video-chat">using random video chat for language practice</a>.</p>
       <h2>Conclusion</h2>
       <p>Language practice video chat is a speaking gym, not a classroom. State the language immediately, keep the topic small, and skip until you find someone who wants the same rep.</p>
     `,
@@ -222,7 +221,7 @@ export const socialBlogPostsList = [
     featured: true,
   },
   {
-    slug: 'language-practice-video-chat',
+    slug: 'random-video-chat-for-language-practice',
     title: 'Language Practice Video Chat — Talk with Real People Free',
     excerpt:
       'Use free language practice video chat to speak with real people. How to open in your target language, what to do when the match does not speak it, and how to practice without a tutor app.',

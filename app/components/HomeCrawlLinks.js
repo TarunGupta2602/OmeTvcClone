@@ -1,6 +1,4 @@
 import Link from 'next/link';
-import { BLOG_NOINDEX_SLUGS, blogPostsList } from '../../data/blogPosts';
-
 const MONEY_PAGES = [
   { href: '/random-video-chat', label: 'Random video chat' },
   { href: '/adult-video-chat', label: 'Adult video chat' },
@@ -10,14 +8,10 @@ const MONEY_PAGES = [
   { href: '/safety', label: 'Safety' },
 ];
 
-const featuredPosts = blogPostsList
-  .filter((post) => post.featured && !BLOG_NOINDEX_SLUGS.has(post.slug))
-  .slice(0, 6);
-
 /** Server-rendered links so crawlers always find key URLs from the homepage. */
 export default function HomeCrawlLinks() {
   return (
-    <section className="bg-slate-50/90 border-t border-slate-200 py-8 px-4 sm:px-6" aria-labelledby="home-guides-heading">
+    <section className="bg-slate-50/90 border-t border-slate-200 py-8 px-4 sm:px-6" aria-labelledby="home-pages-heading">
       <div className="max-w-4xl mx-auto">
         <h2 id="home-pages-heading" className="text-sm font-bold text-slate-900 mb-1">
           Explore video chat
@@ -33,19 +27,6 @@ export default function HomeCrawlLinks() {
           ))}
         </ul>
 
-        <h2 id="home-guides-heading" className="text-sm font-bold text-slate-900 mb-1">
-          Video chat guides
-        </h2>
-        <p className="text-xs text-slate-500 mb-4">Safety tips, Omegle alternatives, and WebRTC help from Parvah.</p>
-        <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
-          {featuredPosts.map((post) => (
-            <li key={post.slug}>
-              <Link href={`/blog/${post.slug}`} className="text-teal-700 hover:text-teal-900 hover:underline leading-snug">
-                {post.title}
-              </Link>
-            </li>
-          ))}
-        </ul>
         <div className="mt-4 flex flex-wrap gap-4 text-xs font-semibold">
           <Link href="/blog" className="text-slate-600 hover:text-teal-700">
             All blog articles →

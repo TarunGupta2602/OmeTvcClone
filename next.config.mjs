@@ -179,7 +179,7 @@ const nextConfig = {
         ['/blog/free-video-chat-strangers-no-signup', '/no-signup-video-chat'],
         ['/blog/free-random-cam-chat', '/random-video-chat'],
         ['/blog/how-to-talk-to-strangers-online-video-chat', '/blog/talk-to-strangers-video-chat'],
-        ['/blog/random-video-chat-for-language-practice', '/blog/language-practice-video-chat'],
+        ['/blog/language-practice-video-chat', '/blog/random-video-chat-for-language-practice'],
         ['/blog/make-real-friends-random-video-chat', '/blog/meet-new-people-online-video-chat'],
       ].map(([source, destination]) => ({
         source,
