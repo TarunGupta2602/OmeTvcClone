@@ -220,6 +220,40 @@ check('Report user is available only in matched chats and online count is thresh
   assert.match(lobby, /count\s*<\s*5/);
 });
 
+check('Round 4 landing images, copy, and chat UI polish', () => {
+  const adult = readFileSync(join(root, 'app/adult-video-chat/page.js'), 'utf8');
+  const omegle = readFileSync(join(root, 'app/omegle-alternative/page.js'), 'utf8');
+  const landing = readFileSync(join(root, 'app/components/SeoLandingPage.js'), 'utf8');
+  const controls = readFileSync(join(root, 'app/components/chat/ChatControlBar.js'), 'utf8');
+  const chat = readFileSync(join(root, 'app/chat/page.js'), 'utf8');
+  const chatCss = readFileSync(join(root, 'app/chat.css'), 'utf8');
+
+  assert.match(adult, /title="Free Adult Video Chat \(18\+\), No Registration"/);
+  assert.match(omegle, /There is no single best option\. Parvah is one free browser-based choice/);
+  assert.match(omegle, /href: '\/blog\/ometv-nsfw-alternative', label: 'OmeTV NSFW alternative guide'/);
+  assert.match(omegle, /Chatroulette and Emerald Chat are other random video chat services\. The same six checks apply to them: age rule, reporting, privacy, account, honesty and device\./);
+  assert.match(landing, /from 'next\/image'/);
+  assert.match(landing, /loading="lazy"/);
+  for (const asset of ['age-confirm.webp', 'chat-controls.webp', 'lobby-queue.webp']) {
+    assert.equal(existsSync(join(root, 'public/img', asset)), true, `${asset} is missing`);
+  }
+  const matchAvailability = 'You are matched as soon as another adult is online. Matching is faster at busy times.';
+  const reportAvailability = 'Report user is available during a matched chat';
+  assert.equal((adult.match(new RegExp(matchAvailability.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || []).length, 1);
+  assert.equal((omegle.match(new RegExp(matchAvailability.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || []).length, 1);
+  assert.ok((adult.match(new RegExp(reportAvailability, 'g')) || []).length <= 3);
+  assert.ok((omegle.match(new RegExp(reportAvailability, 'g')) || []).length <= 3);
+
+  assert.match(controls, /label="Report user"/);
+  assert.match(controls, /label="Block user"/);
+  assert.match(controls, /aria-label=\{label\}/);
+  assert.match(controls, /title=\{label\}/);
+  assert.match(chat, /setStatus\('Connected'\)/);
+  assert.doesNotMatch(chat, /Connected to peer \(/);
+  assert.match(chatCss, /\.chat-desktop-status\s*\{\s*right:\s*300px;/);
+  assert.match(chatCss, /@media \(min-width: 1024px\)[\s\S]*?right: 320px;/);
+});
+
 check('Lobby has invite share loop', () => {
   const lobby = readFileSync(join(root, 'app/components/chat/ChatLobby.js'), 'utf8');
   const invite = readFileSync(join(root, 'app/components/chat/InviteShare.js'), 'utf8');

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import DirectAnswer from './DirectAnswer';
 import { HOW_TO_START } from '../../lib/geo';
 import { buildHowToSchema, stringifyJsonLd } from '../../lib/seo';
@@ -223,6 +224,17 @@ export default function SeoLandingPage({
                 </Link>
               ))}
             </div>
+          )}
+          {section.image && (
+            <Image
+              src={section.image.src}
+              alt={section.image.alt}
+              width={section.image.width}
+              height={section.image.height}
+              loading="lazy"
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="h-auto w-full rounded-xl border border-teal-900/10"
+            />
           )}
         </section>
       ))}

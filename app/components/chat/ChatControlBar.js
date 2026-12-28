@@ -76,7 +76,7 @@ export default function ChatControlBar({
             <ControlIconButton onClick={onReport} label="Report user" danger>
               <IconFlag className="w-[18px] h-[18px]" />
             </ControlIconButton>
-            <ControlIconButton onClick={onBlock} label="Block and skip">
+            <ControlIconButton onClick={onBlock} label="Block user">
               <IconBlock className="w-[18px] h-[18px]" />
             </ControlIconButton>
           </>

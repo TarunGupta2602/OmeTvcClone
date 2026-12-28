@@ -32,7 +32,7 @@ export const metadata = {
 const faqs = [
   {
     q: 'What is the best free Omegle alternative in 2026?',
-    a: 'Parvah is a free browser-based Omegle alternative for adults 18 and older: no signup, no app, and random 1-on-1 matching. Check the age rule, reporting, privacy, account requirements, honesty and device access before choosing any alternative.',
+    a: 'There is no single best option. Parvah is one free browser-based choice for adults 18 and older with no signup and no app. Check the age rule, reporting, privacy, account requirements, honesty and device access before choosing any alternative.',
   },
   {
     q: 'Is Omegle coming back in 2026?',
@@ -110,6 +110,12 @@ export default function OmegleAlternativePage() {
                 ['Device', 'Browser only, no app.'],
               ],
             },
+            image: {
+              src: '/img/lobby-queue.webp',
+              alt: 'Parvah queue screen while waiting for a match',
+              width: 1226,
+              height: 768,
+            },
           },
           {
             title: 'Test any alternative in five minutes',
@@ -128,11 +134,12 @@ export default function OmegleAlternativePage() {
             paragraphs: [
               'OmeTV adult alternative: People who used OmeTV for adult chats usually want the same basics: no account and a quick way to switch matches. You are matched as soon as another adult is online. Matching is faster at busy times. Parvah is a browser-based 18+ video chat with no registration and no app. Use Next match to switch, Stop or End session to leave, and Report user during a matched chat if someone breaks the rules. The Messages panel supports text, and Mute/Unmute and Camera off/on controls are available during a matched chat. OmeTV and Parvah are separate services with different rules, so check each service\'s own terms, age checks and safety tools before you choose. Parvah does not guarantee who you will match with, because matching is random.',
             ],
+            links: [{ href: '/blog/ometv-nsfw-alternative', label: 'OmeTV NSFW alternative guide' }],
           },
           {
             title: 'Chatroulette and Emerald Chat alternatives',
             paragraphs: [
-              'Chatroulette and Emerald Chat are other well-known random video chat platforms. Chatroulette was one of the original random video chat sites, while Emerald Chat has gained popularity with its modern interface. Parvah provides a similar random matching experience with a focus on browser-based access and no signup requirement.',
+              'Chatroulette and Emerald Chat are other random video chat services. The same six checks apply to them: age rule, reporting, privacy, account, honesty and device.',
             ],
           },
           {

@@ -211,7 +211,7 @@ export default function ChatPage() {
       currentPeerIdRef.current = matchedPeerId;
       currentRoomIdRef.current = matchedRoomId;
       setMessages([]);
-      setStatus(`Connected to peer (${matchedPeerId.substring(0, 6)})`);
+      setStatus('Connected');
 
       const pc = createPeerConnection(socketIo, matchedPeerId, matchedRoomId);
       peerConnectionRef.current = pc;
@@ -454,8 +454,10 @@ export default function ChatPage() {
           <div className="chat-desktop-status-inner">
             <div className="flex items-center gap-3 min-w-0">
               <span className="chat-desktop-status-brand">Parvah</span>
-              <span className={`chat-desktop-status-dot ${inRoom ? 'chat-desktop-status-dot-live' : ''}`} />
-              <span className="chat-desktop-status-text">{status}</span>
+              <span className="chat-desktop-status-pill">
+                <span className={`chat-desktop-status-dot ${inRoom ? 'chat-desktop-status-dot-live' : ''}`} />
+                <span className="chat-desktop-status-text">{status}</span>
+              </span>
             </div>
             <button type="button" onClick={handleStopSession} className="chat-desktop-stop">
               End session

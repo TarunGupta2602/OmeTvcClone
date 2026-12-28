@@ -72,12 +72,12 @@ export default function AdultVideoChatPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: stringifyJsonLd(jsonLd) }} />
       <SeoLandingPage
         badge="Adult Video Chat · 18+"
-        title="Free Adult Video Chat (18+), No Signup"
+        title="Free Adult Video Chat (18+), No Registration"
         description={description}
         highlights={[
           {
             title: 'Random adult matching',
-            desc: 'You are matched as soon as another adult is online. Matching is faster at busy times.',
+            desc: 'The queue pairs adults randomly; who is online determines availability.',
           },
           {
             title: 'No signup wall',
@@ -89,7 +89,7 @@ export default function AdultVideoChatPage() {
           },
           {
             title: 'You must confirm you are 18 or older',
-            desc: 'Age confirmation before chat. Under-18 users are prohibited. Report user is available during a matched chat.',
+            desc: 'Age confirmation before chat. Under-18 users are prohibited.',
           },
           {
             title: 'Free & unlimited matching',
@@ -108,6 +108,12 @@ export default function AdultVideoChatPage() {
               { href: '/', label: 'Start free video chat' },
               { href: '/safety', label: 'Safety guidelines' },
             ],
+            image: {
+              src: '/img/age-confirm.webp',
+              alt: 'Parvah age confirmation screen',
+              width: 831,
+              height: 768,
+            },
           },
           {
             title: 'Adult video chat with no registration',
@@ -137,6 +143,12 @@ export default function AdultVideoChatPage() {
             paragraphs: [
               'Consent is not a one-time question. Start neutral and friendly. Ask once, lightly: "Are you here to chat, flirt, or just see who is on?" Match their level, and if the answer is vague, keep it at a normal conversation. Hesitation, silence or looking away means slow down or press Next match. A no ends the topic, with no second ask.',
             ],
+            image: {
+              src: '/img/chat-controls.webp',
+              alt: 'Parvah chat controls: Next match, Stop, report and block icons, mute and camera buttons',
+              width: 1223,
+              height: 768,
+            },
           },
           {
             title: 'Scam and pressure patterns on adult chat',
