@@ -31,11 +31,7 @@ export default function AdsterraPopunder() {
     };
 
     let retryTimeout;
-    let observer;
     let interacted = false;
-    const ageGatePending =
-      localStorage.getItem('parvah_age_confirmed') !== 'true' ||
-      document.querySelector('[data-age-gate]');
 
     const waitForInteraction = (event) => {
       if (interacted) return;
@@ -52,25 +48,10 @@ export default function AdsterraPopunder() {
       initialize();
     };
 
-    if (ageGatePending) {
-      observer = new MutationObserver(() => {
-        if (
-          localStorage.getItem('parvah_age_confirmed') === 'true' &&
-          !document.querySelector('[data-age-gate]')
-        ) {
-          observer.disconnect();
-          document.addEventListener('pointerdown', waitForInteraction);
-          document.addEventListener('keydown', waitForInteraction);
-        }
-      });
-      observer.observe(document.body, { childList: true, subtree: true });
-    } else {
-      document.addEventListener('pointerdown', waitForInteraction);
-      document.addEventListener('keydown', waitForInteraction);
-    }
+    document.addEventListener('pointerdown', waitForInteraction);
+    document.addEventListener('keydown', waitForInteraction);
 
     return () => {
-      observer?.disconnect();
       window.clearTimeout(retryTimeout);
       document.removeEventListener('pointerdown', waitForInteraction);
       document.removeEventListener('keydown', waitForInteraction);
