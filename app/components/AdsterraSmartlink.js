@@ -4,11 +4,11 @@ import { useEffect } from 'react';
 
 const SMARTLINK_URL = 'https://asiaso.org/4/21cdaddde629d944fa248872c3071fda';
 const STORAGE_KEY = 'parvah_smartlink_last_trigger';
-const COOLDOWN = 60 * 60 * 1000;
+const COOLDOWN = 15 * 60 * 1000;
 
 /**
  * Adsterra Smartlink for explicit chat actions.
- * Opens once per hour per user and only after age confirmation.
+ * Opens once every 15 minutes per user and only after age confirmation.
  */
 export default function AdsterraSmartlink() {
   useEffect(() => {

@@ -146,7 +146,7 @@ check('CookieConsent supports decline', () => {
   assert.match(src, /declined/);
 });
 
-check('Only age-gated, rate-limited Adsterra Smartlink is enabled', () => {
+check('Only age-gated Adsterra Smartlink is enabled with a 15-minute cooldown', () => {
   const appShell = readFileSync(join(root, 'app/components/AppShell.js'), 'utf8');
   assert.match(appShell, /AdsterraSmartlink/);
   assert.doesNotMatch(appShell, /AdsterraPopunder|AdsterraSocialBar|ExoClickPopunder/);
@@ -158,7 +158,7 @@ check('Only age-gated, rate-limited Adsterra Smartlink is enabled', () => {
 
   const smartlink = readFileSync(join(root, 'app/components/AdsterraSmartlink.js'), 'utf8');
   assert.match(smartlink, /parvah_age_confirmed/);
-  assert.match(smartlink, /COOLDOWN/);
+  assert.match(smartlink, /const COOLDOWN = 15 \* 60 \* 1000/);
 
   const homeSeo = readFileSync(join(root, 'app/components/HomeSEO.js'), 'utf8');
   assert.doesNotMatch(homeSeo, /AdsterraNativeBanner|AdsterraBanner300x250|Sponsored/);
