@@ -2,6 +2,8 @@ import { Outfit, Source_Serif_4 } from 'next/font/google';
 import './globals.css';
 import AppShell from './components/AppShell';
 import Analytics from './components/Analytics';
+import AdsterraPopunder from './components/AdsterraPopunder';
+import SocialBar from './components/SocialBar';
 import { SITE_NAME, SITE_URL, SITE_DESCRIPTION } from '../lib/constants';
 import { BRAND_SLOGAN } from '../lib/geo';
 import {
@@ -135,6 +137,8 @@ export default function RootLayout({ children }) {
       <body className="min-h-screen flex flex-col bg-[var(--page-bg)] text-slate-900 selection:bg-teal-700 selection:text-white">
         <AppShell>{children}</AppShell>
         <Analytics />
+        <AdsterraPopunder />
+        <SocialBar />
       </body>
     </html>
   );
